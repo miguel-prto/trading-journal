@@ -1,0 +1,20 @@
+ticker,name,ipo_date,offer_price,group,reported_day1_pct,notes
+META,Facebook,2012-05-18,38.00,mega_tech,0.6,Nasdaq glitches on day 1
+BABA,Alibaba,2014-09-19,68.00,mega_tech,38.1,ADR; record IPO at the time
+LYFT,Lyft,2019-03-29,72.00,tech,8.7,
+PINS,Pinterest,2019-04-18,19.00,tech,28.4,
+ZM,Zoom,2019-04-18,36.00,tech,72.2,
+UBER,Uber,2019-05-10,45.00,mega_tech,-7.6,
+CRWD,CrowdStrike,2019-06-12,34.00,tech,70.9,
+SNOW,Snowflake,2020-09-16,120.00,tech,111.6,
+U,Unity,2020-09-18,52.00,tech,31.4,
+DASH,DoorDash,2020-12-09,102.00,tech,85.8,
+ABNB,Airbnb,2020-12-10,68.00,tech,112.8,
+RIVN,Rivian,2021-11-10,78.00,tech,29.1,
+ARM,Arm Holdings,2023-09-14,51.00,ai,24.7,ADS; SoftBank-controlled small float
+RDDT,Reddit,2024-03-21,34.00,ai,48.4,data-licensing to AI labs
+CRWV,CoreWeave,2025-03-28,40.00,ai,0.0,downsized and priced below range
+CRCL,Circle,2025-06-05,31.00,tech,168.5,
+FIG,Figma,2025-07-31,33.00,tech,250.0,
+CBRS,Cerebras,2026-05-14,185.00,ai,68.1,priced above range; 20x oversubscribed
+SPCX,SpaceX,2026-06-12,135.00,mega_ai,19.2,largest IPO ever (~$75B raise; ~$2.1T at close)
