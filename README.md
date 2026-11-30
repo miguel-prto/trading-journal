@@ -22,6 +22,12 @@ Week 1 (information set: public as of 2026-11-03 close):
 - [2026-11-06 Prediction-market trades](research/2026-11-06_prediction-market-trades.md)
 - [2026-11-07 SPV cost model](research/2026-11-07_spv-cost-model.md)
 
+Week 2 (information set: public as of 2026-11-10 close; the +50bp hike is hypothetical):
+- [2026-11-10 Baseline update and macro starting point](research/2026-11-10_baseline-update-and-macro.md)
+- [2026-11-11 Rate-surprise sensitivity](research/2026-11-11_rate-surprise-sensitivity.md)
+- [2026-11-12 Anthropic valuation shock](research/2026-11-12_anthropic-valuation-shock.md)
+- [2026-11-13 The week 1 strategy under a +50bp hike](research/2026-11-13_strategy-under-hike.md)
+
 ## Setup
 
 `pip install -r requirements.txt`, then run notebooks from `notebooks/` (they import from `src/`). Cached data in `data/` is frozen at the 2026-11-03 cutoff; `src/pm_snapshot.py` and `src/prediction_markets.py` regenerate it.

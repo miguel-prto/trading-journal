@@ -6,7 +6,8 @@ deliberately NOT written out (avoid look-ahead).
 import csv, json, sys, time, urllib.request, urllib.parse
 from datetime import datetime, timezone
 
-CUTOFF = int(datetime(2026, 11, 3, 21, 0, tzinfo=timezone.utc).timestamp())  # 4pm ET Nov 3
+CUTOFF_DATE = sys.argv[2] if len(sys.argv) > 2 else "2026-11-03"
+CUTOFF = int(datetime.fromisoformat(CUTOFF_DATE).replace(hour=21, tzinfo=timezone.utc).timestamp())  # ~4pm ET
 START = CUTOFF - 3 * 86400
 OUT = sys.argv[1]
 
