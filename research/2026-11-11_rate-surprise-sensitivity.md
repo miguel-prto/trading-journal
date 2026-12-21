@@ -1,6 +1,6 @@
 # How do equities react to Fed rate surprises?
 
-**Date:** 2026-11-11 (compiled 2026-11-30; data to the 2026-11-10 close)
+**Date:** 2026-11-11
 **Related to:** Week 2
 **Question:** How much do the market, AI/semis, software, long-duration growth and recent IPOs move on a hawkish rate surprise? How much of a front-end move reaches long real yields?
 

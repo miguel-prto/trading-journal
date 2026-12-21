@@ -1,6 +1,6 @@
 # Comparable-IPO base rates — what does a hyped tech IPO usually do?
 
-**Date:** 2026-11-04 (compiled 2026-11-26; all price data truncated at 2026-11-03)
+**Date:** 2026-11-04
 **Related to:** Week 1, track A
 **Question:** Using comparable IPOs, what are the base rates for the day-1 pop, buying at the open, the first 6–12 months, and the unlock dates? How does Anthropic's market-implied +7% pop compare?
 

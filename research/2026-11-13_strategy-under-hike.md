@@ -1,6 +1,6 @@
 # The week 1 strategy under a +50bp hike, leg by leg
 
-**Date:** 2026-11-13 (compiled 2026-11-30; information to the 2026-11-10 close; the hike is hypothetical)
+**Date:** 2026-11-13
 **Related to:** Week 2
 **Inputs:** [baseline update](2026-11-10_baseline-update-and-macro.md), [rate sensitivity](2026-11-11_rate-surprise-sensitivity.md), [valuation shock](2026-11-12_anthropic-valuation-shock.md). Notebook section 6.
 

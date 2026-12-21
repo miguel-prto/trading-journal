@@ -2,3 +2,5 @@
 __pycache__/
 .venv/
 data/raw/
+competition/*.pkl
+competition/*.jsonl

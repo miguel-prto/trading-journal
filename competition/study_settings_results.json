@@ -1,0 +1,629 @@
+[
+ {
+  "variant": "baseline (live)",
+  "day": "15 Dec",
+  "ret": 11.799322946477034,
+  "dd": -0.01748014968295375,
+  "sharpe": 6.6512779948543255,
+  "straddles": 238,
+  "orders": 11844,
+  "pnl": {
+   "vol_hedge": 145355196,
+   "trend": 0,
+   "mr": 9769004,
+   "jump": 31436090,
+   "vol_options_closed": 433149768,
+   "total": 471972918,
+   "other": -147737140
+  },
+  "secs": 87
+ },
+ {
+  "variant": "baseline (live)",
+  "day": "16 Dec",
+  "ret": 3.61063044924561,
+  "dd": -0.012050413263738236,
+  "sharpe": 5.139901397919164,
+  "straddles": 137,
+  "orders": 8547,
+  "pnl": {
+   "vol_hedge": 28964904,
+   "jump": 9635330,
+   "trend": 0,
+   "mr": 2002795,
+   "vol_options_closed": 138448983,
+   "total": 144425218,
+   "other": -34626794
+  },
+  "secs": 62
+ },
+ {
+  "variant": "baseline (live)",
+  "day": "17 Dec",
+  "ret": 406.8117208179063,
+  "dd": -0.010642583053968702,
+  "sharpe": 9.535095497575092,
+  "straddles": 424,
+  "orders": 12526,
+  "pnl": {
+   "vol_hedge": 2436299523,
+   "jump": 1013615980,
+   "trend": 0,
+   "mr": 250965315,
+   "vol_options_closed": 14286826549,
+   "total": 16272468833,
+   "other": -1715238535
+  },
+  "secs": 73
+ },
+ {
+  "variant": "straddles 1.5%",
+  "day": "15 Dec",
+  "ret": 36.53293036024655,
+  "dd": -0.025028435239972224,
+  "sharpe": 6.909342994589954,
+  "straddles": 238,
+  "orders": 11869,
+  "pnl": {
+   "vol_hedge": 465862953,
+   "trend": 0,
+   "mr": 21739183,
+   "jump": 71148975,
+   "vol_options_closed": 1359190218,
+   "total": 1461317214,
+   "other": -456624115
+  },
+  "secs": 89
+ },
+ {
+  "variant": "straddles 1.5%",
+  "day": "16 Dec",
+  "ret": 7.859707145156573,
+  "dd": -0.016470140981119208,
+  "sharpe": 5.328742842100626,
+  "straddles": 137,
+  "orders": 8549,
+  "pnl": {
+   "vol_hedge": 61710507,
+   "jump": 14491355,
+   "trend": 0,
+   "mr": 2709651,
+   "vol_options_closed": 311490206,
+   "total": 314388286,
+   "other": -76013433
+  },
+  "secs": 62
+ },
+ {
+  "variant": "straddles 1.5%",
+  "day": "17 Dec",
+  "ret": 5517.9899236582805,
+  "dd": -0.015678221158693217,
+  "sharpe": 9.90859019490609,
+  "straddles": 424,
+  "orders": 12547,
+  "pnl": {
+   "vol_hedge": 36869034865,
+   "jump": 9872920089,
+   "trend": 0,
+   "mr": 2599487845,
+   "vol_options_closed": 198186780043,
+   "total": 220719596946,
+   "other": -26808625896
+  },
+  "secs": 76
+ },
+ {
+  "variant": "exit +40%",
+  "day": "15 Dec",
+  "ret": 11.857132871124962,
+  "dd": -0.020322693122205915,
+  "sharpe": 6.939132127645612,
+  "straddles": 321,
+  "orders": 13136,
+  "pnl": {
+   "vol_hedge": 116791831,
+   "trend": 0,
+   "mr": 9985571,
+   "jump": 32324635,
+   "vol_options_closed": 463338648,
+   "total": 474285315,
+   "other": -148155369
+  },
+  "secs": 91
+ },
+ {
+  "variant": "exit +40%",
+  "day": "16 Dec",
+  "ret": 3.8672714939275767,
+  "dd": -0.012011406369575539,
+  "sharpe": 5.385711884340922,
+  "straddles": 216,
+  "orders": 9737,
+  "pnl": {
+   "vol_hedge": 18096787,
+   "jump": 9993829,
+   "trend": 0,
+   "mr": 2057122,
+   "vol_options_closed": 161426045,
+   "total": 154690860,
+   "other": -36882923
+  },
+  "secs": 65
+ },
+ {
+  "variant": "exit +40%",
+  "day": "17 Dec",
+  "ret": 474.6607961716458,
+  "dd": -0.014063340505057198,
+  "sharpe": 9.751794646265143,
+  "straddles": 551,
+  "orders": 13843,
+  "pnl": {
+   "vol_hedge": 2864085251,
+   "jump": 1164823237,
+   "trend": 0,
+   "mr": 288896806,
+   "vol_options_closed": 16738922858,
+   "total": 18986431847,
+   "other": -2070296305
+  },
+  "secs": 77
+ },
+ {
+  "variant": "exit +80%",
+  "day": "15 Dec",
+  "ret": 10.592228652595074,
+  "dd": -0.019149896749590334,
+  "sharpe": 6.598532861601475,
+  "straddles": 195,
+  "orders": 11082,
+  "pnl": {
+   "vol_hedge": 118737500,
+   "trend": 0,
+   "mr": 9014094,
+   "jump": 29009036,
+   "vol_options_closed": 399424034,
+   "total": 423689146,
+   "other": -132495518
+  },
+  "secs": 84
+ },
+ {
+  "variant": "exit +80%",
+  "day": "16 Dec",
+  "ret": 3.3247646110349356,
+  "dd": -0.012021438094470871,
+  "sharpe": 5.118381023111425,
+  "straddles": 116,
+  "orders": 7992,
+  "pnl": {
+   "vol_hedge": 18056746,
+   "jump": 9280415,
+   "trend": 0,
+   "mr": 1954036,
+   "vol_options_closed": 137353728,
+   "total": 132990584,
+   "other": -33654339
+  },
+  "secs": 62
+ },
+ {
+  "variant": "exit +80%",
+  "day": "17 Dec",
+  "ret": 325.7645979603996,
+  "dd": -0.013809597494683024,
+  "sharpe": 9.393340201167334,
+  "straddles": 359,
+  "orders": 11883,
+  "pnl": {
+   "vol_hedge": 1196134191,
+   "jump": 846012256,
+   "trend": 0,
+   "mr": 208235935,
+   "vol_options_closed": 12115484552,
+   "total": 13030583918,
+   "other": -1335283016
+  },
+  "secs": 72
+ },
+ {
+  "variant": "exit +100%",
+  "day": "15 Dec",
+  "ret": 9.463334513839426,
+  "dd": -0.01851201086380594,
+  "sharpe": 6.5501429004812275,
+  "straddles": 158,
+  "orders": 9874,
+  "pnl": {
+   "vol_hedge": 106480094,
+   "trend": 0,
+   "mr": 8399286,
+   "jump": 27092350,
+   "vol_options_closed": 361841796,
+   "total": 378533381,
+   "other": -125280146
+  },
+  "secs": 83
+ },
+ {
+  "variant": "exit +100%",
+  "day": "16 Dec",
+  "ret": 3.5169354132568253,
+  "dd": -0.01371788439673094,
+  "sharpe": 4.664862021467886,
+  "straddles": 103,
+  "orders": 7869,
+  "pnl": {
+   "vol_hedge": 30809452,
+   "jump": 9368644,
+   "trend": 0,
+   "mr": 1958405,
+   "vol_options_closed": 133339292,
+   "total": 140677417,
+   "other": -34798376
+  },
+  "secs": 61
+ },
+ {
+  "variant": "exit +100%",
+  "day": "17 Dec",
+  "ret": 349.3611948515743,
+  "dd": -0.012724135299305939,
+  "sharpe": 8.768506744665906,
+  "straddles": 299,
+  "orders": 10964,
+  "pnl": {
+   "vol_hedge": 2972253262,
+   "jump": 914356080,
+   "trend": 0,
+   "mr": 225174526,
+   "vol_options_closed": 11386031430,
+   "total": 13974447794,
+   "other": -1523367503
+  },
+  "secs": 72
+ },
+ {
+  "variant": "stop -35%",
+  "day": "15 Dec",
+  "ret": 11.799322946477034,
+  "dd": -0.01748014968295375,
+  "sharpe": 6.6512779948543255,
+  "straddles": 238,
+  "orders": 11844,
+  "pnl": {
+   "vol_hedge": 145355196,
+   "trend": 0,
+   "mr": 9769004,
+   "jump": 31436090,
+   "vol_options_closed": 433149768,
+   "total": 471972918,
+   "other": -147737140
+  },
+  "secs": 86
+ },
+ {
+  "variant": "stop -35%",
+  "day": "16 Dec",
+  "ret": 3.61063044924561,
+  "dd": -0.012050413263738236,
+  "sharpe": 5.139901397919164,
+  "straddles": 137,
+  "orders": 8547,
+  "pnl": {
+   "vol_hedge": 28964904,
+   "jump": 9635330,
+   "trend": 0,
+   "mr": 2002795,
+   "vol_options_closed": 138448983,
+   "total": 144425218,
+   "other": -34626794
+  },
+  "secs": 58
+ },
+ {
+  "variant": "stop -35%",
+  "day": "17 Dec",
+  "ret": 406.8117208179063,
+  "dd": -0.010642583053968702,
+  "sharpe": 9.535095497575092,
+  "straddles": 424,
+  "orders": 12526,
+  "pnl": {
+   "vol_hedge": 2436299523,
+   "jump": 1013615980,
+   "trend": 0,
+   "mr": 250965315,
+   "vol_options_closed": 14286826549,
+   "total": 16272468833,
+   "other": -1715238535
+  },
+  "secs": 66
+ },
+ {
+  "variant": "stop -70%",
+  "day": "15 Dec",
+  "ret": 11.799322946477034,
+  "dd": -0.01748014968295375,
+  "sharpe": 6.6512779948543255,
+  "straddles": 238,
+  "orders": 11844,
+  "pnl": {
+   "vol_hedge": 145355196,
+   "trend": 0,
+   "mr": 9769004,
+   "jump": 31436090,
+   "vol_options_closed": 433149768,
+   "total": 471972918,
+   "other": -147737140
+  },
+  "secs": 73
+ },
+ {
+  "variant": "stop -70%",
+  "day": "16 Dec",
+  "ret": 3.61063044924561,
+  "dd": -0.012050413263738236,
+  "sharpe": 5.139901397919164,
+  "straddles": 137,
+  "orders": 8547,
+  "pnl": {
+   "vol_hedge": 28964904,
+   "jump": 9635330,
+   "trend": 0,
+   "mr": 2002795,
+   "vol_options_closed": 138448983,
+   "total": 144425218,
+   "other": -34626794
+  },
+  "secs": 59
+ },
+ {
+  "variant": "stop -70%",
+  "day": "17 Dec",
+  "ret": 406.8117208179063,
+  "dd": -0.010642583053968702,
+  "sharpe": 9.535095497575092,
+  "straddles": 424,
+  "orders": 12526,
+  "pnl": {
+   "vol_hedge": 2436299523,
+   "jump": 1013615980,
+   "trend": 0,
+   "mr": 250965315,
+   "vol_options_closed": 14286826549,
+   "total": 16272468833,
+   "other": -1715238535
+  },
+  "secs": 67
+ },
+ {
+  "variant": "jump 0.35",
+  "day": "15 Dec",
+  "ret": 12.456142368478403,
+  "dd": -0.017419445262718658,
+  "sharpe": 6.530501641064827,
+  "straddles": 238,
+  "orders": 11771,
+  "pnl": {
+   "vol_hedge": 149858762,
+   "trend": 0,
+   "mr": 10100911,
+   "jump": 45407157,
+   "vol_options_closed": 446391747,
+   "total": 498245695,
+   "other": -153512883
+  },
+  "secs": 68
+ },
+ {
+  "variant": "jump 0.35",
+  "day": "16 Dec",
+  "ret": 3.7586179795906816,
+  "dd": -0.012213090558688577,
+  "sharpe": 5.051338728295636,
+  "straddles": 137,
+  "orders": 8501,
+  "pnl": {
+   "vol_hedge": 29405390,
+   "jump": 13710419,
+   "trend": 0,
+   "mr": 2029886,
+   "vol_options_closed": 141010550,
+   "total": 150344719,
+   "other": -35811526
+  },
+  "secs": 55
+ },
+ {
+  "variant": "jump 0.35",
+  "day": "17 Dec",
+  "ret": 454.487354926706,
+  "dd": -0.010629842546404866,
+  "sharpe": 9.359643282693938,
+  "straddles": 424,
+  "orders": 12505,
+  "pnl": {
+   "vol_hedge": 2678694264,
+   "jump": 1552040361,
+   "trend": 0,
+   "mr": 276040763,
+   "vol_options_closed": 15631219750,
+   "total": 18179494197,
+   "other": -1958500940
+  },
+  "secs": 63
+ },
+ {
+  "variant": "ticks 2x slower",
+  "day": "15 Dec",
+  "ret": 11.088746055846713,
+  "dd": -0.011928607514705591,
+  "sharpe": 6.857229740613075,
+  "straddles": 189,
+  "orders": 6941,
+  "pnl": {
+   "vol_hedge": 96078127,
+   "jump": 29946761,
+   "trend": 0,
+   "mr": 6856481,
+   "vol_options_closed": 392204667,
+   "total": 443549842,
+   "other": -81536194
+  },
+  "secs": 37
+ },
+ {
+  "variant": "ticks 2x slower",
+  "day": "16 Dec",
+  "ret": 3.740239503986288,
+  "dd": -0.009693277764728725,
+  "sharpe": 4.894659063795511,
+  "straddles": 120,
+  "orders": 5356,
+  "pnl": {
+   "vol_hedge": 25759562,
+   "jump": 9928053,
+   "trend": 0,
+   "mr": 2301395,
+   "vol_options_closed": 131653860,
+   "total": 149609580,
+   "other": -20033290
+  },
+  "secs": 29
+ },
+ {
+  "variant": "ticks 2x slower",
+  "day": "17 Dec",
+  "ret": 221.30303312085303,
+  "dd": -0.0061919878391838434,
+  "sharpe": 8.70350740837203,
+  "straddles": 322,
+  "orders": 7460,
+  "pnl": {
+   "jump": 463679655,
+   "vol_hedge": 2370026630,
+   "trend": 0,
+   "mr": 86295201,
+   "vol_options_closed": 7183467872,
+   "total": 8852121325,
+   "other": -1251348033
+  },
+  "secs": 33
+ },
+ {
+  "variant": "ticks 3x slower",
+  "day": "15 Dec",
+  "ret": 10.68785747457881,
+  "dd": -0.007642734941790463,
+  "sharpe": 6.441832085711314,
+  "straddles": 190,
+  "orders": 5027,
+  "pnl": {
+   "vol_hedge": 30890001,
+   "jump": 27942472,
+   "trend": 0,
+   "mr": 4518687,
+   "vol_options_closed": 414257076,
+   "total": 427514299,
+   "other": -50093937
+  },
+  "secs": 24
+ },
+ {
+  "variant": "ticks 3x slower",
+  "day": "16 Dec",
+  "ret": 3.8607503332147983,
+  "dd": -0.0056157041087022685,
+  "sharpe": 5.132654203582735,
+  "straddles": 111,
+  "orders": 3622,
+  "pnl": {
+   "vol_hedge": 19295081,
+   "jump": 7342939,
+   "trend": 0,
+   "mr": 1634457,
+   "vol_options_closed": 131059022,
+   "total": 154430013,
+   "other": -4901486
+  },
+  "secs": 19
+ },
+ {
+  "variant": "ticks 3x slower",
+  "day": "17 Dec",
+  "ret": 232.7810832561656,
+  "dd": -0.00806067401489663,
+  "sharpe": 8.83944989741578,
+  "straddles": 273,
+  "orders": 5528,
+  "pnl": {
+   "jump": 603154223,
+   "vol_hedge": 1447354232,
+   "trend": 0,
+   "mr": 56031555,
+   "vol_options_closed": 7751668347,
+   "total": 9311243330,
+   "other": -546965027
+  },
+  "secs": 22
+ },
+ {
+  "variant": "drawdown ladder from 1%",
+  "day": "15 Dec",
+  "ret": 11.521761217275834,
+  "dd": -0.01737086141555333,
+  "sharpe": 6.6487534146655705,
+  "straddles": 238,
+  "orders": 11841,
+  "pnl": {
+   "vol_hedge": 142136645,
+   "trend": 0,
+   "mr": 9479836,
+   "jump": 31103385,
+   "vol_options_closed": 422443507,
+   "total": 460870449,
+   "other": -144292925
+  },
+  "secs": 58
+ },
+ {
+  "variant": "drawdown ladder from 1%",
+  "day": "16 Dec",
+  "ret": 3.61063044924561,
+  "dd": -0.012050413263738236,
+  "sharpe": 5.139901397919164,
+  "straddles": 137,
+  "orders": 8547,
+  "pnl": {
+   "vol_hedge": 28964904,
+   "jump": 9635330,
+   "trend": 0,
+   "mr": 2002795,
+   "vol_options_closed": 138448983,
+   "total": 144425218,
+   "other": -34626794
+  },
+  "secs": 47
+ },
+ {
+  "variant": "drawdown ladder from 1%",
+  "day": "17 Dec",
+  "ret": 406.8117208179063,
+  "dd": -0.010642583053968702,
+  "sharpe": 9.535095497575092,
+  "straddles": 424,
+  "orders": 12526,
+  "pnl": {
+   "vol_hedge": 2436299523,
+   "jump": 1013615980,
+   "trend": 0,
+   "mr": 250965315,
+   "vol_options_closed": 14286826549,
+   "total": 16272468833,
+   "other": -1715238535
+  },
+  "secs": 42
+ }
+]

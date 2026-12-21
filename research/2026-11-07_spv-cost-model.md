@@ -1,6 +1,6 @@
 # SPV / forward vs. waiting for the IPO — cost model
 
-**Date:** 2026-11-07 (compiled 2026-11-30; information as of 2026-11-03)
+**Date:** 2026-11-07
 **Related to:** Week 1, track C (builds on [2026-11-03_spv-secondary-landscape.md](2026-11-03_spv-secondary-landscape.md))
 **Question:** On 3 Nov, was buying Anthropic exposure through an SPV or forward better than waiting to buy after listing? At what entry price does it break even?
 

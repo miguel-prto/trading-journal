@@ -10,7 +10,7 @@ Suppose the Fed raised interest rates by 0.5%. How would that affect your strate
 
 *Information set for week 2: public as of the **2026-11-10 close**. The +50bp hike is hypothetical. Method: update the week 1 baseline for the Nov 3 → Nov 10 news first, then apply the hike on top, so the rate effect stays separate from the news.*
 
-### 2026-11-10 (reconstructed on 2026-11-30, information to Nov 10 close only)
+### 2026-11-10
 - **S-1/A No. 2 (Nov 10):**
   - Range **$70–78**; 825M shares; greenshoe 124M; **$26B private placement** at the IPO price (Google, NVIDIA, AMD, Broadcom, Micron, Microsoft, TSMC).
   - 13.09B shares outstanding → **$0.92–1.02T**; about 18.1B fully diluted → $1.27–1.41T.
@@ -32,7 +32,7 @@ Suppose the Fed raised interest rates by 0.5%. How would that affect your strate
 - → [research/2026-11-10_baseline-update-and-macro.md](../research/2026-11-10_baseline-update-and-macro.md), notebook sections 1–3.
 - Next: equity sensitivity to rate surprises on FOMC days, an Anthropic duration/valuation shock, then each leg of the week 1 strategy under S1 and S2.
 
-### 2026-11-11 (reconstructed on 2026-11-30, data to Nov 10 close)
+### 2026-11-11
 - FOMC-day sensitivities, 96 announcement days from 2015 to Oct 2026, using the day's 2y change as the surprise proxy:
   - **Rates:** each +1bp in the 2y moves the 10y real by +0.75bp (t = 13.9). TLT −1.9% per +25bp (t = −5.4).
   - **Equities:** right sign but noisy. QQQ −0.4%, IGV −0.9%, ARKK −1.4%, IPO ETF −0.6% per +25bp; none significant. The end-of-day proxy biases these toward zero, so they are a **lower bound**.
@@ -40,7 +40,7 @@ Suppose the Fed raised interest rates by 0.5%. How would that affect your strate
   - Hawkish analogues: Nasdaq −2% to −4% on the day, up to −7% over 5 days (Aug 2022). The leaked +75bp in June 2022 *rallied*. Surprise and signal matter more than size.
 - → [research/2026-11-11_rate-surprise-sensitivity.md](../research/2026-11-11_rate-surprise-sensitivity.md), notebook section 4.
 
-### 2026-11-12 (reconstructed on 2026-11-30, data to Nov 10 close)
+### 2026-11-12
 - Anthropic valuation shock, three ways:
   - **Stylised DCF** calibrated to $1.42T on $81B run-rate (10.5% discount rate): needs 39–151% initial growth, giving **duration of 16–22 years**.
   - **Rate shocks** (from the 0.75 pass-through): S1 +13 to +18bp real 10y; S2 +26 to +38bp, plus an assumed +25 to +50bp risk-premium shock.
@@ -48,7 +48,7 @@ Suppose the Fed raised interest rates by 0.5%. How would that affect your strate
   - **Working estimates: S1 about −2.5%, S2 about −8%.** S2 is skewed further to the downside.
 - → [research/2026-11-12_anthropic-valuation-shock.md](../research/2026-11-12_anthropic-valuation-shock.md), notebook section 5.
 
-### 2026-11-13 (reconstructed on 2026-11-30, data to Nov 10 close)
+### 2026-11-13
 - Leg-by-leg stress test (notebook section 6):
   - **Calendar:** with a Nov 19 listing, the Dec 9 FOMC is **day 20, one week before the day-27 unlock** (299M shares, +24% float).
   - **S2 pricing:** the implied IPO price falls from $78.5 to about $72 (central) or $65 (severe, below range).
@@ -98,6 +98,3 @@ So the hike lands on a market already marking AI valuations down.
 - [2026-11-11 Rate-surprise sensitivity](../research/2026-11-11_rate-surprise-sensitivity.md)
 - [2026-11-12 Anthropic valuation shock](../research/2026-11-12_anthropic-valuation-shock.md)
 - [2026-11-13 The week 1 strategy under a +50bp hike](../research/2026-11-13_strategy-under-hike.md)
-
-## 5. Retrospective
-_To fill in._

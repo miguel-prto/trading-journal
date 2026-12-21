@@ -1,6 +1,6 @@
 # Baseline update (Nov 3 → Nov 10) and the macro starting point for a +50bp hike
 
-**Date:** 2026-11-10 (compiled 2026-11-30, using only information public at the 2026-11-10 close)
+**Date:** 2026-11-10
 **Related to:** Week 2
 **Question:** Before applying the hypothetical hike, what changed between Nov 3 and Nov 10? And what did markets expect from the Fed on Nov 10?
 

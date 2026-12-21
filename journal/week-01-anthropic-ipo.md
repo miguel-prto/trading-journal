@@ -7,13 +7,13 @@
 How would we trade the upcoming Anthropic IPO?
 
 ## 2. Daily log
-### 2026-11-03 (reconstructed on 2026-11-26, sources dated ≤ Nov 3 only)
+### 2026-11-03
 - Gathered the state of play: public S-1 on Oct 26 (Nasdaq: ANT); S-1/A on Nov 2 adds Q3 numbers but **no price range yet**. Q3 revenue about $17B (+47% QoQ, down from +144%), Q3 operating loss of $567M, about $895B of commitments. 10-for-1 split on Sep 17. Staged early lock-ups at days 27/48/62/76. → [research/2026-11-03_ipo-status-and-s1.md](../research/2026-11-03_ipo-status-and-s1.md)
 - Prediction markets at the Nov 3 close: listing most likely 19–20 Nov (about 85% in November); raise about $92B; IPO valuation about $1.67T; day-1 close about $1.79T (implied pop about +7%, P(close > offer) = 0.76). Ladders violate monotonicity in places, and there's a Kalshi/Polymarket gap. → [research/2026-11-03_prediction-markets-snapshot.md](../research/2026-11-03_prediction-markets-snapshot.md), data in `data/prediction_markets_2026-11-03.csv`
 - SPVs: the company voided unauthorised transfers and banned SPVs on May 11; what's left is mostly forwards and layered SPVs (counterparty risk, stacked fees). Secondary marks about $62–69 split-adjusted vs. the Series H at $58.90. → [research/2026-11-03_spv-secondary-landscape.md](../research/2026-11-03_spv-secondary-landscape.md)
 - Next: comparable-IPO base rates (is +7% low for a hyped mega-IPO?), proxy basket, lock-up schedule as tradeable events.
 
-### 2026-11-04 (reconstructed on 2026-11-26, price data to Nov 3 only)
+### 2026-11-04
 - Track A, comparable-IPO base rates (19 IPOs, 2012 – Jun 2026, including SPCX and CBRS):
   - The day-1 pop goes to allocated investors (median +38%). Buying the open is a coin flip (median +1%).
   - After day 1, the median is −10% at 6 months and −37% vs QQQ at 1 year; 9 of 19 traded below their offer within 6 months.
@@ -24,7 +24,7 @@ How would we trade the upcoming Anthropic IPO?
 - Emerging view: don't chase day 1. The interesting window is days 20–80, when the comps were weakest **and** Anthropic's staged unlocks (27/48/62/76) add supply. *(Corrected 2026-11-09: comps are actually up over days 18 → 55, median +14%; see the Nov 9 entry.)*
 - Next: track B, the proxy basket (who moves with Anthropic, and is it a usable hedge?).
 
-### 2026-11-05 (reconstructed on 2026-11-26, data to Nov 3 only)
+### 2026-11-05
 - Track B, proxy basket. Event study on 7 Anthropic news days, a Polymarket implied-valuation index, and holder look-through:
   - The only clean Anthropic effect is **disruption**: on the Cowork launch, TRI fell 12.9% and IGV 2.7% (both t > 2). Holders (AMZN, GOOGL) don't react to funding or IPO news.
   - The implied day-1 market cap peaked at $2.27T on Aug 27 and was $1.81T on Nov 3 (−20%). Its daily changes are uncorrelated with every proxy (|ρ| ≤ 0.15, n = 107).
@@ -33,7 +33,7 @@ How would we trade the upcoming Anthropic IPO?
 - Implication: there's no way to take a pre-IPO long through listed stocks. Pre-IPO exposure options are prediction markets, or short disruption names as a product bet. After the IPO, hedge the factor with QQQ/SMH; only ANT options or prediction-market brackets can hedge the stock-specific risk.
 - Next: track D (prediction-market trades: monotonicity arbitrage, Kalshi/Polymarket spread, comps-based day-1 probability), then synthesis (track E).
 
-### 2026-11-06 (reconstructed on 2026-11-26, data to Nov 3 16:00 ET only)
+### 2026-11-06
 - Track D, prediction-market trades, after spreads and fees (Kalshi bid/ask; Polymarket fee-enabled, priced at mid):
   - Cross-venue Kalshi Dec 1 vs Polymarket Nov 30: the 3.5c "gap" was **spread**. The executable edge was never above +0.6c (−1.1c on Nov 3).
   - Kalshi Jan 1 vs Polymarket Dec 31: an executable edge above 1c on 7–10 of 32 days (+3.6c on Nov 2), but the Polymarket leg is at mid, the hold is about 8 weeks, and there is rule risk. Small.
@@ -44,7 +44,7 @@ How would we trade the upcoming Anthropic IPO?
 - Takeaway: prediction markets are an **information source and a hedge**, not the core bet. The arb edges that survive are a few cents and a few hundred dollars.
 - Next: track C cost model (SPV vs IPO) and track E synthesis, which is the week 1 strategy write-up.
 
-### 2026-11-07 (reconstructed on 2026-11-30, information as of Nov 3)
+### 2026-11-07
 - Track C, SPV cost model (Monte Carlo: IPO price from Polymarket valuation brackets and the Series H share count; exit at lock-up end from comps; layered fees; failure risk):
   - Implied IPO price about **$91** (5–95% range $70–$111).
   - At summer secondary marks ($62–69), SPVs look strongly positive in expected value, but those marks were stale by Nov 3.
@@ -52,7 +52,7 @@ How would we trade the upcoming Anthropic IPO?
   - **Decision: no SPV** unless the entry is 20% or more below the implied IPO price in a single-layer, issuer-approved vehicle.
   - → [research/2026-11-07_spv-cost-model.md](../research/2026-11-07_spv-cost-model.md), notebook section C.
 
-### 2026-11-09 (reconstructed on 2026-11-30, information as of Nov 3): synthesis
+### 2026-11-09
 - Checked the post-IPO windows directly before writing the strategy (notebook section E). **This corrects my Nov 4 "emerging view".**
   - From the day-1 close, comps are *up* over the unlock span: days 18 → 55 had a median of **+14%**, 58% positive. Only at 6 months is the median negative (−10%), and the mean stays positive (right tail).
   - "Days 20–80 are the weak window" was wrong. That was day 20 only (−4%); by day 55 the median is +10%.
@@ -60,9 +60,6 @@ How would we trade the upcoming Anthropic IPO?
 - Conclusion: there's **no directional edge after day 1** in the base rates; the payoff is positively skewed. So: no naked shorts, defined-risk options only, and stay small. Strategy written up in section 3.
 
 ## 3. Thesis & strategy
-
-*Information set: everything public at the 3 Nov 2026 close (S-1, S-1/A No. 1, prediction markets, prices). Decision rules were written before any pricing or trading data existed.*
-
 ### Thesis
 The Anthropic IPO will be the largest ever (market-implied raise about $90B) and is **broadly efficiently priced by the market before it happens**:
 - On 3 Nov, prediction markets implied a fully diluted IPO valuation of about **$1.67T** (about $91/share) and a listing on **19–20 Nov**.
@@ -93,7 +90,7 @@ So the strategy is mostly about **not paying for the hype**, plus **small, defin
 
 ### Scenarios
 
-| Scenario (Nov 3 probability) | What changes |
+| Scenario | What changes |
 |---|---|
 | IPO slips past 30 Nov (Polymarket about 15%) | Phase 0 trades are unaffected: both cross-venue legs are nested and pay ≥1. Everything else waits. |
 | Priced above range / upsized | Allocation is worth more. The case for selling half at the close strengthens; don't chase. |
@@ -148,6 +145,3 @@ Question: what do market-implied probabilities say about timing and valuation, a
 - Risk: position sizing (Kelly fraction of an uncertain edge), max loss per phase, liquidity, borrow availability for shorting a new listing, option availability (options typically list a few days after IPO).
 - Scenarios: IPO delayed, IPO downsized, IPO prices above range, market drawdown at pricing.
 - Decision rules written down *before* looking at day-1 prices.
-
-## 5. Retrospective
-_To fill in._

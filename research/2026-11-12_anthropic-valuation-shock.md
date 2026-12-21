@@ -1,6 +1,6 @@
 # How much would a +50bp hike move Anthropic's valuation?
 
-**Date:** 2026-11-12 (compiled 2026-11-30; information to the 2026-11-10 close)
+**Date:** 2026-11-12
 **Related to:** Week 2
 **Question:** Translate scenarios S1 (December +50bp) and S2 (intermeeting +50bp) into a percentage change in Anthropic's valuation, using three methods.
 

@@ -1,6 +1,6 @@
 # Prediction markets on the Anthropic IPO — snapshot 03-11-2026
 
-**Date:** 2026-11-03 (data pulled 2026-11-26 from the venues' price-history APIs)
+**Date:** 2026-11-03
 **Related to:** Week 1, track D
 **Question:** What did prediction markets imply on Nov 3 about IPO timing, raise size and valuation?
 

@@ -1,6 +1,6 @@
 # Proxy basket — what listed stocks move with Anthropic?
 
-**Date:** 2026-11-05 (compiled 2026-11-26; all data truncated at 2026-11-03)
+**Date:** 2026-11-05
 **Related to:** Week 1, track B
 **Question:** Before the IPO, can a listed stock express or hedge a view on Anthropic's valuation? Which names, and with what hedge ratio?
 

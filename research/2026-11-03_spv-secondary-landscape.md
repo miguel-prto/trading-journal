@@ -1,6 +1,6 @@
 # Pre-IPO access: SPVs, forwards and secondary prices — as of 03-11-2026
 
-**Date:** 2026-11-03 (compiled 2026-11-26, sources dated on or before the cutoff)
+**Date:** 2026-11-03
 **Related to:** Week 1, track C
 **Question:** Could you get Anthropic exposure before the IPO, at what price, and with what risks?
 

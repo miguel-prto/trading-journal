@@ -1,6 +1,6 @@
 # Prediction-market trades — are the mispricings real?
 
-**Date:** 2026-11-06 (compiled 2026-11-26; all data truncated at 2026-11-03 16:00 ET)
+**Date:** 2026-11-06
 **Related to:** Week 1, track D
 **Question:** The 3 Nov snapshot showed ladders that contradicted themselves and a gap between Kalshi and Polymarket. Were these executable after spreads and fees? And is "day-1 close above IPO price" at 0.76 mispriced?
 

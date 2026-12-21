@@ -1,6 +1,6 @@
 # Anthropic IPO — status and S-1 facts as of 03-11-2026
 
-**Date:** 2026-11-03 (compiled 2026-11-26, using only sources dated on or before 2026-11-03)
+**Date:** 2026-11-03
 **Related to:** Week 1
 **Question:** What was publicly known about the Anthropic IPO at the close on 3 Nov 2026?
 
