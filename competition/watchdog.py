@@ -48,7 +48,7 @@ DD_ALERT = float(E.get("DD_ALERT", "0.03"))
 ACTIVE = E.get("ACTIVE_UTC", "")
 
 state = {"hb": None, "hb_time": None, "errors": 0, "episode": False, "last_alert": {},
-         "last_summary": 0.0}
+         "last_summary": 0.0, "warned": {}}
 lock = threading.Lock()
 
 
@@ -98,6 +98,24 @@ def alert_once(key, title, body, urgent=True):
 def clear(key, title=None, body=None):
     if state["last_alert"].pop(key, None) and title:
         notify(title, body or "", urgent=False)
+
+
+def forward_warnings(hb):
+    """Bot warnings (options it doesn't manage, positions left at the close). Each is sent once."""
+    seen, now = state["warned"], time.time()
+    for w in hb.get("warnings") or []:
+        try:
+            t, text = float(w[0]), str(w[1])[:500]
+        except (TypeError, ValueError, IndexError, KeyError):
+            continue
+        if (t, text) in seen or now - t > 3600:
+            continue
+        seen[(t, text)] = now
+        solved = "Sold it" in text or "Book corrected" in text
+        notify("Bot fixed a position" if solved else "BOT WARNING: check positions",
+               datetime.fromtimestamp(t, timezone.utc).strftime("%H:%M:%S UTC ") + text, urgent=not solved)
+    for k in [k for k, at in seen.items() if now - at > 7200]:
+        del seen[k]
 
 
 def in_active_window():
@@ -162,6 +180,7 @@ def fmt(hb):
 def on_heartbeat(hb):
     was_silent = "silent" in state["last_alert"]
     state["hb"], state["hb_time"] = hb, time.time()
+    forward_warnings(hb)
     if was_silent:
         clear("silent", "Runner back", "Heartbeats resumed.\n" + fmt(hb))
     elif state["last_summary"] == 0:

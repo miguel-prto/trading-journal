@@ -24,6 +24,8 @@ def _flatten_job(wait, stop):
         except Exception as e:
             print(_af_time.strftime("%H:%M:%S"), "AUTO-FLATTEN retrying:", repr(e)[:150])
         _af_time.sleep(globals().get("FLATTEN_RETRY", 15))
+    text = "Auto-flatten gave up with positions still open. Check the account now."
+    getattr(runner, "warn", print)(text)  # noqa: F821  (also goes to the phone)
 
 
 if globals().get("_flatten_stop"):

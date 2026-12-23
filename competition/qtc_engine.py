@@ -668,6 +668,7 @@ class VolSleeve:
         self.chains = {}        # und -> (bar fetched, list of symbols)
         self.missing = {}       # und -> ticks in a row the account has held fewer options than the book
         self.unmanaged = {}     # option held but not in the book -> ticks in a row
+        self.alerts = []        # warnings the Runner forwards to the phone
 
     # --- helpers ------------------------------------------------------------------------------
     def _clock(self, mpb):
@@ -873,6 +874,9 @@ class VolSleeve:
 
     def _manage(self, broker, und, st, S, ctx):
         cfg = self.cfg
+        if st.get("close_failed"):     # a sale timed out: finish it, whatever the price does now
+            self._close(broker, und, st, ctx, "retry")
+            return
         mk = self._mark(broker, st)
         if mk is None:
             return
@@ -899,17 +903,22 @@ class VolSleeve:
 
     def _close(self, broker, und, st, ctx, reason, pnl=None):
         """Close every leg. A leg the server plainly rejects (e.g. halted_underlying) stays in the book
-        and is retried next tick, so it is never left unmanaged and unhedged. Not retried: partial
-        opens, and errors or timeouts (the order may have filled anyway)."""
-        retry = []
+        and is retried, so it is never left unmanaged and unhedged. A sale that times out or errors is kept
+        and retried too: the server refuses to sell options we don't hold, and sync() forgets the leg if the
+        first order did fill. Not retried: rejected legs of a partial open, and failed buy-backs of shorts."""
+        retry, failed = [], False
         for l in sorted(st["legs"], key=lambda l: l["qty"]):  # buy back shorts first
             r = broker.order(l["sym"], "sell" if l["qty"] > 0 else "buy", abs(l["qty"]))
             ctx["orders"].append({"sym": l["sym"], "qty": -l["qty"], "resp": r})
-            if (reason != "partial_fill" and isinstance(r, dict)
-                    and str(r.get("status", "")).lower() == "rejected"):
+            rejected = isinstance(r, dict) and str(r.get("status", "")).lower() == "rejected"
+            if rejected and reason != "partial_fill":
                 retry.append(l)
+            elif not rejected and not order_ok(r) and l["qty"] > 0:
+                retry.append(l)
+                failed = True
         if retry:
             st["legs"] = retry
+            st["close_failed"] = failed or st.get("close_failed", False)
             if not st.get("close_rejected"):
                 st["close_rejected"] = True
                 self.log.append({"bar": ctx["bar"], "event": "close_rejected", "und": und,
@@ -919,10 +928,15 @@ class VolSleeve:
         self.log.append({"bar": ctx["bar"], "event": "close", "und": und, "reason": reason,
                          "pnl": None if pnl is None else round(pnl, 2)})
 
-    def sync(self, positions, ctx, ticks=3):
+    def _warn(self, text):
+        print(f"{time.strftime('%H:%M:%S', time.gmtime())} WARNING: {text}", flush=True)
+        self.alerts.append((time.time(), text))
+
+    def sync(self, positions, ctx, ticks=3, broker=None):
         """Compare the book with the account (the server can roll back confirmed fills when it crashes).
         After `ticks` mismatches in a row: forget options that are gone, so they are no longer hedged, and
-        warn once about options held but not in the book. Places no orders."""
+        sell options held but not in the book (only warn if broker is None). Symbols or underlyings in
+        manual_symbols are left alone."""
         held = {s: p.get("qty", 0.0) for s, p in positions.items() if is_option(s)}
         for und, st in list(self.book.items()):
             have = []
@@ -942,15 +956,21 @@ class VolSleeve:
             if not st["legs"]:
                 self.book.pop(und)
             self.log.append({"bar": ctx["bar"], "event": "book_fixed", "und": und, "kept": round(frac, 4)})
-            print(f"{time.strftime('%H:%M:%S', time.gmtime())} WARNING: the account holds {frac:.0%} of the {und} "
-                  f"{st['kind']} in the bot's book. Book corrected.", flush=True)
+            self._warn(f"the account holds {frac:.0%} of the {und} {st['kind']} in the bot's book. Book corrected.")
         known = {l["sym"] for st in self.book.values() for l in st["legs"]}
         self.unmanaged = {s: self.unmanaged.get(s, 0) + 1 for s in held if s not in known}
-        for s, n in self.unmanaged.items():
-            if n == ticks:
-                self.log.append({"bar": ctx["bar"], "event": "unmanaged_option", "sym": s, "qty": held[s]})
-                print(f"{time.strftime('%H:%M:%S', time.gmtime())} WARNING: {s} x{held[s]:g} is in the account but "
-                      f"not managed or hedged by the bot.", flush=True)
+        manual = set(self.cfg.get("manual_symbols", []))
+        for s, n in list(self.unmanaged.items()):
+            sell = broker is not None and held[s] > 0 and s not in manual and parse_option(s)[0] not in manual
+            if n < ticks or (not sell and n > ticks) or (sell and (n - ticks) % 6):
+                continue
+            what = "not managed or hedged by the bot"
+            if sell:
+                r = broker.order(s, "sell", held[s])
+                ctx["orders"].append({"sym": s, "qty": -held[s], "resp": r})
+                what += ". Sold it" if order_ok(r) else f". Sale failed, will retry: {str(r)[:120]}"
+            self.log.append({"bar": ctx["bar"], "event": "unmanaged_option", "sym": s, "qty": held[s], "sold": sell})
+            self._warn(f"{s} x{held[s]:g} is in the account but {what}.")
 
     def flatten(self, broker, ctx):
         for und, st in list(self.book.items()):
@@ -1223,7 +1243,7 @@ class Engine:
                "session_min_left": self.session_minutes_left()}
 
         if "vol" in self.sleeves:
-            self.sleeves["vol"].sync(positions, ctx)
+            self.sleeves["vol"].sync(positions, ctx, broker=self.broker if self.trading and self.ms.market_open else None)
         if self.equity0 is None:
             self.equity0 = self.equity
         self._attribute()
@@ -1528,6 +1548,23 @@ class Runner:
         self._stop = threading.Event()
         self.thread = None
         self.ticks, self.errors, self.last_error, self.last_tick = 0, 0, None, None
+        self.warnings = deque(maxlen=8)     # sent with every heartbeat, so a lost one is sent again
+
+    def warn(self, text):
+        """Print a warning and send it to the phone through the watchdog."""
+        print(f"{time.strftime('%H:%M:%S', time.gmtime())} WARNING: {text}", flush=True)
+        self.warnings.append((time.time(), text))
+        if self.hb_url:
+            self.heartbeat()
+
+    def _forward_alerts(self):
+        """Queue the option sleeve's new warnings. True if there were any."""
+        alerts = getattr(self.eng.sleeves.get("vol"), "alerts", None)
+        if not alerts:
+            return False
+        self.warnings.extend(alerts)
+        alerts.clear()
+        return True
 
     def start(self):
         if self.thread and self.thread.is_alive():
@@ -1561,7 +1598,7 @@ class Runner:
                                        default=str) + "\n")
                 self.ticks += 1
                 self.last_tick = time.time()
-                if self.hb_url and self.ticks % self.hb_every == 0:
+                if (self._forward_alerts() or self.ticks % self.hb_every == 0) and self.hb_url:
                     self.heartbeat()
                 if self.ticks % self.save_every == 0:
                     with self.lock:
@@ -1581,7 +1618,7 @@ class Runner:
                 "trading": eng.trading, "equity": d.get("equity"), "dd": d.get("dd"),
                 "stress": d.get("stress"), "state": d.get("state", "running"),
                 "mults": d.get("mults"), "pnl": eng.pnl_breakdown(),
-                "episode": bool(eng.episode),
+                "episode": bool(eng.episode), "warnings": [list(w) for w in self.warnings],
                 "option_book": {u: st["kind"] for u, st in eng.sleeves["vol"].book.items()}
                 if "vol" in eng.sleeves else {}}
 
