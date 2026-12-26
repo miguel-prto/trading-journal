@@ -26,6 +26,142 @@ Almost all of it came from one feature of the simulator. Its options are priced 
 
 The organisers were told about this on 15 Dec. They said it was fine to keep using as long as we didn't tell other teams. We wouldn't expect this edge in a real market.
 
+## How each strategy works
+
+These are the rules as the bot ran them from 17 Dec, taken from its code (`qtc_engine.py`) and checked against its logs. Earlier changes, such as straddle size on 14–15 Dec, are in `CHANGELOG.md`.
+
+**Timing.** The bot ticks every 5 seconds of real time, and each tick is 5 minutes of replayed market time (the replay runs about 60 times faster than real time). The bot's settings are in market minutes; real-time equivalents are given here.
+
+### Delta-hedged straddles
+
+**When to buy.** The rule is to buy a straddle when the option's implied volatility (IV) is below 0.8 times the stock's realised volatility over the last 13 minutes. Realised volatility is measured on the option's own clock, calendar time, which the fast replay compresses.
+- The condition was always met. At the 1,134 openings checked, IV was a median 0.01 times realised volatility, and never above 0.03 times.
+- In practice the bot therefore always held one straddle on each of the five names with options: SPY, QQQ, AAPL, MSFT and NVDA.
+- The code could also sell options (an iron condor) when IV was more than 1.35 times realised volatility. This never happened.
+
+**When to open.** Every 30 seconds, for each name without a straddle, it opened one, unless:
+- the stock was halted;
+- it was within 15 minutes of the close;
+- a stress episode or a drawdown had cut its size to almost nothing.
+
+**Which options:**
+- **Expiry:** the nearest one in the chain with at least an hour left, in practice 6–7 days away.
+- **Strike:** the one closest to the current stock price, for both the call and the put. That's an at-the-money straddle.
+- **Quote check:** each quote had to be within 50% of its Black-Scholes price (or within 3 times the bid-ask spread). Otherwise the bot skipped that check rather than trade a bad price.
+
+**How many:** contracts = 1% of equity ÷ (call ask + put ask) ÷ 100.
+- So each straddle cost 1% of equity, and the five together 5%.
+- This was scaled down in a drawdown (see the risk layer below). It also went to zero in full stress, so no new straddles opened then.
+
+**When to sell.** Every 30 seconds the bot valued each straddle at what it would fetch if sold at the bid, and compared that with the premium paid. Gains and losses on the stock hedge weren't counted. It closed:
+- at a gain of 60% of the premium (take-profit);
+- at a loss of 50% of the premium (stop; never hit);
+- when less than 30 minutes were left to expiry;
+- 5 minutes before the close;
+- at the 16:50 auto-flatten.
+
+**What happened after a close.** A new straddle was bought at the next 30-second check, at the strike nearest the new price. So taking profit also moved the strike back to the current price, where a straddle reacts most to price moves.
+
+**Why +60% came so quickly.** The median straddle lasted 3.5 minutes. In 3.5 real minutes the replay covers about 3.5 hours of market time, and prices typically moved about 2.6%. That is enough to add 60% to a straddle priced for 20–30% annual volatility with a week to expiry.
+
+**Hedging: how much.** The target was 100% of the straddle's delta, its sensitivity to the stock price.
+- Every tick, the bot worked out each straddle's delta with Black-Scholes, using the simulator's own IV and the exact time to expiry.
+- It held the opposite in shares: shares = −(delta per contract) × 100 × contracts.
+- Example: at 11:26 on 22 Dec the NVDA straddle (3.4M contracts) had a delta of about −117M shares. So the target was about 117M shares long, roughly $22B or 10% of equity.
+
+**Hedging: when to trade.** Only when the shares held were more than 30% away from the target and the difference was over $5,000.
+- Each order was capped at 50% of equity.
+- Hedge orders were sent before any other stock orders.
+- Option hedges weren't subject to the position caps or the risk scaling of the rest of the book.
+- The hedge target was added to any mean-reversion position in the same stock and sent as one order. That is why the organisers' risk report on 22 Dec showed large net MSFT and NVDA positions.
+
+**Why hedge.**
+- With the hedge, profit comes from how much the price moves, not which way. When the stock rises, the straddle's delta rises and the bot sells shares; when it falls, the bot buys shares.
+- That is buying low and selling high, repeatedly, and each round trip locks in a gain from the move. This is the "option hedging" profit, about $2,600B over the competition.
+- Without the hedge each straddle would be a directional bet until it was closed.
+
+**Why a 30% band rather than exact hedging.**
+- Every hedge trade costs money: about 2 bp in spread and commission, but 7–19 bp in practice with slippage on the slow server.
+- Hedging every small change would have multiplied those costs. Monday 21 Dec's deepest dips came from hedging costs even with the band.
+- The 30% value came from the pre-competition backtest. It wasn't tested against other values on the live recordings.
+
+### Jump trade
+
+1. **Spot a market-wide jump.** A jump is a tick in which the median move across all stocks and ETFs is over 1.5%. Each jump starts a new cycle and wipes the previous one.
+2. **Learn each name's calm level.**
+   - After a jump, the bot waits for a calm 2-minute period: the median drift between the first and last third of the 2 minutes must be under 0.45%.
+   - Each name's calm level is its average price over that period.
+   - Without a jump, for example at the start of the day, it needs 4 calm minutes.
+3. **Enter.** It trades a name once that name is more than 3% from its calm level: short if it's above, long if it's below.
+   - Only the 13 names without options are traded: IWM, EEM, XLE, XLF, GLD, TLT, HYG, USO, AMZN, META, GOOGL, TSLA and JPM. So it never clashes with option hedges.
+   - Each position is 1/13 of the strategy's 25% of equity, about 1.9% of equity per name. Usually 9–13 names were held at once.
+4. **Exit.**
+   - Almost always at the next jump. Positions are closed on the tick after the jump is spotted, so the snap-back is already in the price. That is where the profit comes from.
+   - It exits earlier if a name drifts back to within 1% of its calm level by itself, and can re-enter if the name moves 3% away again in the same cycle.
+5. **Limits:**
+   - No new positions in the last 25 minutes of the session, and everything is closed 12 minutes before the close.
+   - It stops for the day if one jump loses more than 2% of its size (0.5% of equity), or its total loss reaches 8% of its size (2% of equity).
+   - At most 3 of its orders are sent per tick, so option hedges are never delayed.
+   - Unlike the other strategies, it isn't cut during stress episodes, because jumps are what trigger them.
+
+**Why it works.** Between jumps the simulator's prices drift away from where they were, and each jump resets them close to that level. In our recordings the return to the calm level had a correlation of 0.97–1.00.
+
+### Mean reversion
+
+**Pairs.** Fifteen pairs, each trading one name (y) against another (x):
+- AAPL, MSFT, NVDA, AMZN, META, GOOGL and TSLA against QQQ;
+- JPM against XLF;
+- QQQ, IWM, XLF, EEM and HYG against SPY;
+- XLE against USO;
+- GBP against EUR.
+
+**The signal.** Every tick, for each pair, over the last 13 minutes (2 days of market time):
+1. Measure how much y usually moves for each 1% move in x (beta, from a regression of returns).
+2. Take the part of y's movement that x doesn't explain, and add it up into a running spread.
+3. Measure how far the latest spread is from its average, in standard deviations (the z-score).
+
+**When to buy or short.** When the z-score was between 2.5 and 4.5, the pair wasn't in a cool-down, and trading both legs both ways (spreads plus commissions) cost at most 8 bp.
+- A z-score above +2.5 means y is too high relative to x: short y and buy beta × as many dollars of x. Below −2.5, the opposite.
+- The 8 bp limit comes from the research, which found about 12 bp of gross profit per trade. Trades costing more would have given most of that away.
+
+**How much.** Sized so that the pair's expected swing (its residual volatility) is 1.2% of equity a year. This was then scaled:
+- by the strategy's 0.25 weight;
+- by the risk layer's volatility target, which live usually doubled it, giving 0.5 overall;
+- by the drawdown and stress cuts.
+
+Size and beta were fixed at entry, because resizing every tick only paid the spread.
+
+**When to close:**
+- **Take profit:** when the z-score crossed back through 0, meaning the gap had fully closed.
+- **Stop:** when the z-score went beyond 4.5, a sign that the relationship had broken. The pair then can't be traded again for 6.5 minutes.
+- **Time limit:** after about 19.5 minutes (1,170 market minutes).
+- **Stress:** cut by 90% in a full stress episode, and reduced in a drawdown like the rest of the book.
+
+**Why it works.** Closely related names (for example AAPL and QQQ, or JPM and XLF) tend to move back together after one gets ahead of the other. Entering at 2.5 standard deviations trades only gaps big enough to beat costs, and the 4.5 stop gets out when a gap keeps widening.
+
+### Trend (14–15 Dec only)
+
+**What it traded:** 13 ETFs and currencies.
+
+**The signal.**
+- For each, it measured the price change over three look-back windows: 2, 4 and 8 days of market time, which is 13, 26 and 52 real minutes.
+- Each change was scaled by the name's volatility and squashed to between −1 and +1. The three were averaged.
+- The position changed only when this signal moved by more than 0.25, to avoid trading on noise.
+
+**How much:** sized so that each name contributed equally to a 6% annual volatility budget for the strategy.
+
+**Why it was switched off.** It was switched off at about 11:10 on 15 Dec after losing money. In a market that jumps and snaps back every 24 minutes, a trend tends to reverse at the next jump.
+
+### Risk layer (applies to all strategies)
+
+- **Drawdown ladder:** from 1.5% below the day's peak, sizes are cut, down to a quarter of normal at 5%. At 8%, everything is closed for the rest of the day. The deepest drawdown in the competition was 2.99%, so only the first step was ever reached.
+- **Stress detector:** watches for widening spreads, a volatility spike, halted names, or a sudden rise in correlation. During stress:
+  - no new straddles open;
+  - mean reversion is cut by up to 90%;
+  - option hedges keep running.
+- **Volatility target:** mean reversion and trend are scaled together towards 8% annual volatility (at most 2 times).
+- **Caps:** for mean reversion and the jump trade, not for option hedges: at most 20% of equity in one name, 1.5 times equity gross and 0.5 times net.
+
 ## Strategy breakdown
 
 ### How the figures were worked out
@@ -69,8 +205,8 @@ Drawdowns per strategy are measured on that strategy's own contribution to equit
 
 The whole bot's Sharpe rose after the first two days. Three things changed: trend was switched off, size was cut to 1%, and the jump trade was added from 17 Dec.
 
-### Delta-hedged straddles
-**What it did:** bought an at-the-money straddle (a call and a put at the same strike) on each of the five names with options: SPY, QQQ, AAPL, MSFT and NVDA. Each was 1% of equity. The bot hedged the straddle's stock exposure with shares every tick, and closed at +60% or −50%. A new straddle replaced each closed one.
+### Straddles: results
+**What it did (summary; full rules above):** bought an at-the-money straddle (a call and a put at the same strike) on each of the five names with options: SPY, QQQ, AAPL, MSFT and NVDA. Each was 1% of equity. The bot hedged the straddle's stock exposure with shares every tick, and closed at +60% or −50%. A new straddle replaced each closed one.
 
 **Why it worked:** the simulator prices options at a fixed implied volatility of 20–30% a year. But between jumps prices moved at about 480% a year, and the options aged in real time while the market replayed far faster. A hedged straddle earns roughly the gap between the movement it captures and the volatility it pays for, and that gap was enormous.
 
@@ -91,8 +227,8 @@ The whole bot's Sharpe rose after the first two days. Three things changed: tren
 - **Re-hedging more often.** On 23 Dec the server bot ticked twice as often as Tuesday's Colab bot over the same hours and made +532% against +91%. The simulator was also faster that day.
 - **Keeping size at 1%.** A larger size didn't beat 1% on return, drawdown and Sharpe on every day.
 
-### Jump trade
-**What it did:** about every 24 minutes the whole market jumped. Between jumps, the 13 names without options drifted away from a calm level, and at the next jump they snapped back to it. The bot measured each name's calm level after a jump. It then traded any name that drifted more than 3% away, betting on the snap-back. Its total size was 25% of equity.
+### Jump trade: results
+**What it did (summary; full rules above):** about every 24 minutes the whole market jumped. Between jumps, the 13 names without options drifted away from a calm level, and at the next jump they snapped back to it. The bot measured each name's calm level after a jump. It then traded any name that drifted more than 3% away, betting on the snap-back. Its total size was 25% of equity.
 
 **How it was found:** in our own recordings on 16 Dec. It was replayed on two days (70 of 70 and 57 of 57 positions right at the jump), and run on paper for three jumps on 17 Dec (all positive, +1.43% of equity on average). It went live at about 11:45 on 17 Dec.
 
@@ -115,8 +251,8 @@ Per-jump figures are the bot's own, before costs.
 
 **Decision that held up:** keeping it at 25% rather than 50% (17 Dec). At 50% the average jump would have added about +3.5%, but every swing between jumps would have doubled too.
 
-### Mean reversion
-**What it did:** traded 15 pairs (for example MSFT against QQQ, XLF against SPY), entering when one name moved 2.5 standard deviations away from its usual relationship to the other and exiting when it came back. It ran at a 0.25 weight.
+### Mean reversion: results
+**What it did (summary; full rules above):** traded 15 pairs (for example MSFT against QQQ, XLF against SPY), entering when one name moved 2.5 standard deviations away from its usual relationship to the other and exiting when it came back. It ran at a 0.25 weight.
 
 **Results:**
 - Small but steady: $175B in total, 1.5–2.7% of each day's profit.
@@ -124,8 +260,8 @@ Per-jump figures are the bot's own, before costs.
 - It lost in 31% of 5-minute periods, more often than any other strategy. But its losses were small: its worst daily drawdown outside 15 Dec was −0.33%.
 - It was the only strategy with its own price edge that didn't depend on the simulator's option pricing or on the jumps.
 
-### Trend
-**What it did:** followed price trends across ETFs and currencies, over 2, 4 and 8 trading days of replayed market history (minutes to hours of real time at the replay speed).
+### Trend: results
+**What it did (summary; full rules above):** followed price trends across ETFs and currencies, over 2, 4 and 8 trading days of replayed market history (minutes to hours of real time at the replay speed).
 
 **Results:**
 - Lost money on both days it ran: −$556 on 14 Dec and −$19.3k on 15 Dec. Its annualised Sharpe was −9.

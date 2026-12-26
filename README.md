@@ -11,6 +11,7 @@ Start date: 2026-11-03. Weekly tasks from the academy, plus my own research.
 | 3 | EU announces a 50% tariff on US tech (on top of week 2) | [journal/week-03-eu-tech-tariff.md](journal/week-03-eu-tech-tariff.md) | [notebooks/week-03_eu-tech-tariff.ipynb](notebooks/week-03_eu-tech-tariff.ipynb) |
 | 4 | US cuts its NATO contribution by a further 10% (on top of weeks 2–3) | [journal/week-04-nato-cut.md](journal/week-04-nato-cut.md) | [notebooks/week-04_nato-cut.ipynb](notebooks/week-04_nato-cut.ipynb) |
 | 5 | A tornado wipes out 25% of US data centres (on top of weeks 2–4) | [journal/week-05-datacentre-tornado.md](journal/week-05-datacentre-tornado.md) | [notebooks/week-05_datacentre-tornado.ipynb](notebooks/week-05_datacentre-tornado.ipynb) |
+| 6 | The Bank of Japan cuts interest rates to 0% (on top of weeks 2–5) | [journal/week-06-boj-zero.md](journal/week-06-boj-zero.md) | [notebooks/week-06_boj-zero.ipynb](notebooks/week-06_boj-zero.ipynb) |
 
 ## Quant Trading Competition (14–23 Dec 2026)
 
@@ -48,6 +49,10 @@ Week 4 (information set: public as of 2026-11-24 close, ANT trading; hike + tari
 Week 5 (information set: public as of 2026-12-01 close; hike + tariff + NATO + data-centre tornado hypothetical, stacked):
 - [2026-12-01 Data-centre loss: exposure and compute economics](research/2026-12-01_datacentre-loss-exposure.md)
 - [2026-12-03 Strategy under the five-shock stack](research/2026-12-03_strategy-five-shock-stack.md)
+
+Week 6 (information set: public as of 2026-12-23 close; hike + tariff + NATO + tornado + BOJ cut to 0% hypothetical, stacked):
+- [2026-12-23 BOJ to 0%: transmission to ANT](research/2026-12-23_boj-zero-transmission.md)
+- [2026-12-23 Strategy under the six-shock stack](research/2026-12-23_strategy-six-shock-stack.md)
 
 ## Setup
 
