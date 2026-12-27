@@ -56,6 +56,19 @@ Suppose the Fed raised interest rates by 0.5%. How would that affect your strate
   - **Direct hedge:** Kalshi "upper bound > 4.25% after Dec 9" (ask 0.11) pays in S1 *and* S2 and not in the 84%-priced base case. About $30–96 hedges a $10k allocation. TLT would need 1.6× notional, with basis risk.
 - → [research/2026-11-13_strategy-under-hike.md](../research/2026-11-13_strategy-under-hike.md). The week 2 answer is in section 3.
 
+### Data used
+- **IPO filing:** the second S-1 amendment (Nov 10): price range, share count and unlock sizes.
+- **Rates:** daily US Treasury and real yields from FRED, 2014 to Nov 10, 2026.
+- **Fed days:** daily ETF returns on 96 announcement days, 2015 to Oct 2026.
+- **Expectations:** Kalshi Fed contracts at the Nov 10 close.
+
+Full list: [data-sources.md](data-sources.md).
+
+### Independent reading
+- Researched why markets react to the surprise in a rate decision, not its size (Bernanke and Kuttner, 2005).
+- Researched equity duration: why a company valued on distant profits is more sensitive to rates.
+- Researched using a prediction-market contract as a hedge, compared with shorting long-dated bonds.
+
 ## 3. Thesis & strategy
 
 *Answer to the week 2 task: "Suppose the Fed raised interest rates by 0.5%. How would that affect your strategy from week 1?" Information set: public as of the 2026-11-10 close.*
@@ -98,3 +111,9 @@ So the hike lands on a market already marking AI valuations down.
 - [2026-11-11 Rate-surprise sensitivity](../research/2026-11-11_rate-surprise-sensitivity.md)
 - [2026-11-12 Anthropic valuation shock](../research/2026-11-12_anthropic-valuation-shock.md)
 - [2026-11-13 The week 1 strategy under a +50bp hike](../research/2026-11-13_strategy-under-hike.md)
+
+## 5. Retrospective
+*Looking back from the 2026-12-23 close.*
+- **What held up:** separating the expected part of a hike from the surprise. The Fed delivered the +25bp the market expected on Dec 9, so the hedge against a larger hike would have expired worthless, as a hedge should when the risk doesn't happen.
+- **What didn't:** the bearish trigger (1.3× the offer). It fired on Dec 1 and ANT kept rising.
+- **What I'd change:** require a reason for the fall and a date, not only a high price.

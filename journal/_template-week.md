@@ -10,6 +10,12 @@
 ### YYYY-MM-DD
 - What I read / tried / concluded:
 
+### Data used
+- <source, frequency, period>
+
+### Independent reading
+- <topic researched, and what it was for>
+
 ## 3. Thesis & strategy
 - **View:**
 - **Instruments:**

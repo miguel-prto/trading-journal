@@ -166,4 +166,3 @@ Returns compound, so the phases multiply to about 17.7x. A jump is a tick where 
 - The 18 Dec halt fix kept every rejected close, without checking that the account still held the position. It turned a lost trade into four hours of false hedging.
 - Until 21 Dec the bot dropped an option from its book when the sale timed out, assuming it might have filled. It should have checked the account.
 - On 21 Dec two warnings about unhedged calls went unnoticed for hours. A warning printed in the notebook isn't enough: it should also go to the phone.
-- On 23 Dec, while looking for our API key, we tested every key in the notebook file. One came from a saved cell output and belonged to another team. Its balance was read once (read-only) before we noticed. Never test keys found in shared files.

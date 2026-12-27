@@ -22,6 +22,19 @@ The Bank of Japan puts interest rates to 0. Scenarios stack: this comes **on top
 - **Options:** implied vol about 77%, realised 97–103%. The vol condition can be checked for the first time, and it's met.
 - → [BOJ transmission](../research/2026-12-23_boj-zero-transmission.md), [strategy](../research/2026-12-23_strategy-six-shock-stack.md), notebook sections 1–6.
 
+### Data used
+- **ANT prices:** daily open, high, low, close and volume, Nov 19 to Dec 23.
+- **ANT options:** trades from Dec 23, matched to ANT's price in the same minute. 15 were used for implied volatility.
+- **Japan and US:** daily yields, USD/JPY, Nikkei, SoftBank and QQQ, 1998 to Dec 23, 2026.
+- **Expectations:** Kalshi Bank of Japan and Fed contracts at the Dec 23 close.
+
+Full list: [data-sources.md](data-sources.md).
+
+### Independent reading
+- Researched the yen carry trade and its 2007, 2008 and 2024 unwinds.
+- Researched how to work back from an option's price to its implied volatility with Black-Scholes.
+- Researched why a currency move that happens at the same time as a stock fall doesn't work as a warning.
+
 ## 3. Thesis & strategy
 
 *Answer to week 6: "The Bank of Japan puts interest rates to 0", on top of weeks 2–5. Information set: public as of the 2026-12-23 close.*

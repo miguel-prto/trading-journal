@@ -47,6 +47,19 @@ The Trump administration has further cut the US NATO contribution by 10%. Scenar
   - Re-entry rule written down: a call spread after the unlock if supply is absorbed.
 - → [research/2026-11-26_strategy-full-stack.md](../research/2026-11-26_strategy-full-stack.md), notebook section 4.
 
+### Data used
+- **Final prospectus:** the 424B4 (Nov 18): $83 offer price, share count and unlock calendar.
+- **ANT prices:** daily open, high, low, close and volume for its first four days, Nov 19 to 24.
+- **Security shocks:** daily returns for US tech and European defence on 8 event days, 2018 to 2026.
+- **Expectations:** Kalshi Fed contracts at the Nov 24 close.
+
+Full list: [data-sources.md](data-sources.md).
+
+### Independent reading
+- Researched how NATO is funded, and how small the common budget is next to national defence spending.
+- Researched how new shares reaching the market after an unlock can affect the price.
+- Researched call spreads as a way to buy a rebound with a fixed loss.
+
 ## 3. Thesis & strategy
 
 *Answer to week 4: "The Trump administration further cuts the US NATO contribution by 10%", on top of the +50bp hike and the EU 50% tech tariff. Information set: public as of the 2026-11-24 close, with ANT trading.*
@@ -77,3 +90,9 @@ The full stack (hike + tariff + NATO) is worth about **−7%** from Nov 24 (ANT 
 - [2026-11-24 IPO outcome and baseline](../research/2026-11-24_ipo-outcome-and-baseline.md)
 - [2026-11-25 NATO shock event study](../research/2026-11-25_nato-shock-event-study.md)
 - [2026-11-26 Strategy under the full stack](../research/2026-11-26_strategy-full-stack.md)
+
+## 5. Retrospective
+*Looking back from the 2026-12-23 close.*
+- **What held up:** separating the headline from the exposure. NATO news barely moved US tech in past events.
+- **What didn't:** waiting until after Dec 15 to buy. ANT rose about 34% by Dec 1 while I had no position.
+- **What I'd change:** open a small position when the trigger fires and add after the event. Later weeks use this rule.

@@ -59,6 +59,20 @@ How would we trade the upcoming Anthropic IPO?
   - "Buy the first close below the offer" (15/19 comps did break it): median +9% at 3 months but **−26% at 6 months**, mean +36% (CRWD/CRWV/ARM). No reliable direction, just positive skew.
 - Conclusion: there's **no directional edge after day 1** in the base rates; the payoff is positively skewed. So: no naked shorts, defined-risk options only, and stay small. Strategy written up in section 3.
 
+### Data used
+- **IPO filing:** the S-1 (Oct 26) and first amendment (Nov 2): quarterly revenue and losses, $895B of commitments, share classes and lock-up dates.
+- **Comparable IPOs:** daily prices for 19 listings, 2012 to Nov 3, 2026.
+- **Related stocks:** daily closes, Jun 2025 to Nov 3, 2026.
+- **Prediction markets:** hourly Kalshi bid and ask quotes (Oct 1 to Nov 3) and daily Polymarket prices (from Jun 2).
+
+Full list: [data-sources.md](data-sources.md).
+
+### Independent reading
+- Researched how IPO allocations, underwriter price support and staged lock-ups work.
+- Researched SPV structures: stacked fees, transfer limits and who really holds the shares.
+- Researched prediction-market fees and settlement rules, and why a mid price isn't a tradable price.
+- Researched Kelly sizing, and why to use only a fraction of it when the edge is uncertain.
+
 ## 3. Thesis & strategy
 ### Thesis
 The Anthropic IPO will be the largest ever (market-implied raise about $90B) and is **broadly efficiently priced by the market before it happens**:
@@ -145,3 +159,10 @@ Question: what do market-implied probabilities say about timing and valuation, a
 - Risk: position sizing (Kelly fraction of an uncertain edge), max loss per phase, liquidity, borrow availability for shorting a new listing, option availability (options typically list a few days after IPO).
 - Scenarios: IPO delayed, IPO downsized, IPO prices above range, market drawdown at pricing.
 - Decision rules written down *before* looking at day-1 prices.
+
+## 5. Retrospective
+*Looking back from the 2026-12-23 close.*
+- **What held up:** not buying the open. ANT fell 26.5% from its open in four days.
+- **What didn't:** the exit. Selling half at the first close and the rest at the offer made about +7.9% on an allocation. Holding to Dec 23 would have made 84%, and even a buyer at the open would be up 37%.
+- **What I'd change:** keep a small part of a winning position with a wider stop. The base rates showed a few very large winners, and my rules gave that up.
+- **Open question:** which stock is a good proxy for ANT? See the [portfolio page](portfolio.md).

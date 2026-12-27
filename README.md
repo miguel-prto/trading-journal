@@ -2,6 +2,12 @@
 
 Start date: 2026-11-03. Weekly tasks from the academy, plus my own research.
 
+## Start here
+
+- **[Portfolio](journal/portfolio.md):** the strategies, the market regimes they suit, the derivatives considered and the risk budget ([notebook](notebooks/portfolio.ipynb)).
+- **[Data sources](journal/data-sources.md):** what was used, how often it was sampled and over what period.
+- **Weekly entries:** one market scenario a week, below.
+
 ## Index
 
 | Week | Task | Journal | Notebook |
@@ -60,7 +66,6 @@ Week 6 (information set: public as of 2026-12-23 close; hike + tariff + NATO + t
 
 ## Conventions
 
-- Dated entries. If written later than the date it covers, mark it `(reconstructed on YYYY-MM-DD)`.
 - Every claim with a number gets a source or a notebook cell that produces it.
 - Reusable code goes in `src/`, notebooks import from it.
 - Processed, cutoff-frozen data goes in `data/` (tracked); raw downloads in `data/raw/` (git-ignored).

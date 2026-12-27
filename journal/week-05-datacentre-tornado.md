@@ -40,6 +40,19 @@ A tornado hits America and 25% of data centres are wiped out. Scenarios stack: t
 - **Lesson from week 4:** when a trigger fires and the reason to wait is a known, dated event, **stage the entry** (small now, add after) instead of waiting flat.
 - → [research/2026-12-03_strategy-five-shock-stack.md](../research/2026-12-03_strategy-five-shock-stack.md), notebook section 5.
 
+### Data used
+- **ANT prices:** daily open, high, low, close and volume, Nov 19 to Dec 1. Realised volatility comes from only 7 daily returns.
+- **IPO filing:** compute contracts and commitments, plus press reports on where the data centres are.
+- **Past supply shocks:** daily prices around events such as the 2011 Thailand floods.
+- **Not available:** ANT option prices, so I couldn't check implied volatility.
+
+Full list: [data-sources.md](data-sources.md).
+
+### Independent reading
+- Researched Black-Scholes to price a put spread, and how its value changes with volatility.
+- Researched the 2011 Thailand floods, where the less-damaged hard-drive makers gained.
+- Researched how AI companies split computing power between training and serving customers.
+
 ## 3. Thesis & strategy
 
 *Answer to week 5: "A tornado hits America and 25% of data centres are wiped out", on top of the hike, EU tariff and NATO cut. Information set: public as of the 2026-12-01 close.*
@@ -73,3 +86,9 @@ Stacked with the hike, tariff and NATO cut: **−8% to −21% (central −13%)**
 ## 4. Research & links
 - [2026-12-01 Data-centre loss: exposure and compute economics](../research/2026-12-01_datacentre-loss-exposure.md)
 - [2026-12-03 Strategy under the five-shock stack](../research/2026-12-03_strategy-five-shock-stack.md)
+
+## 5. Retrospective
+*Looking back from the 2026-12-23 close.*
+- **What held up:** asking who is damaged least, and making the trade depend on option prices.
+- **What didn't:** the put spread would have lost about 98% by Dec 23. I had listed index buying as a risk but didn't reduce the trade for it.
+- **What I'd change:** size for the listed risk that would hurt most, and check when index funds have to buy.

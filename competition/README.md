@@ -33,28 +33,40 @@ Career26 live simulation: $1M account. Scored on **total PnL, max drawdown and S
 - **Options safety:** every leg is checked against Black-Scholes before trading (`option_quote_tol`). Time to expiry is inferred from the ATM price, because the simulator's clock isn't exposed. Condor wings are bought before the shorts are sold. Everything is closed 30 minutes before expiry.
 - **State persistence:** the recorded history and the option book are pickled every 5 ticks, so a Colab disconnect doesn't cost the warm-up.
 
-## Backtest (59 days of real 5-minute bars, Sep–Dec 2026; `python backtest.py`)
+## Backtest (60 days of real 5-minute bars, 11 Sep – 4 Dec 2026; `python backtest.py`)
 
 The replay broker ([replay.py](replay.py)) serves real prices with per-symbol spreads and $0.005/share commission. It generates option chains the way the simulator appears to: flat IV, a moneyness grid around the day's open, next-day expiry.
 
 | Scenario | PnL | Max DD | Sharpe (daily) |
 |---|---|---|---|
-| Base (all sleeves) | +$184.5k | −2.0% | 6.2 |
-| Trend only | −$0.5k | −2.0% | 0.0 |
-| Mean reversion only | +$9.1k | −2.4% | 0.7 |
-| Vol only | +$183.7k | −0.5% | 7.2 |
-| First half / second half | +$8.8k / +$180.4k | −2.0% / −1.5% | 1.4 / 10.9 |
-| Injected stress (6× spreads, halts, IV +15 vol pts, −4% gap, +3% gap) | +$318.2k | −1.9% | 5.3 |
-| Spreads ×3 for the whole period | +$140.7k | −1.1% | 6.1 |
-| Bootstrapped returns, two seeds (no timing edge) | +$121.4k / +$243.0k | −1.3% / −1.6% | 5.4 / 4.9 |
-| 1-minute bars, live config (7 days) | +$13.7k | −1.3% | 4.1 |
+| Base (all sleeves) | +$198.5k | −1.5% | 8.0 |
+| Trend only | +$0.3k | −2.0% | 0.1 |
+| Mean reversion only | +$22.3k | −2.4% | 1.6 |
+| Vol only | +$181.7k | −0.5% | 7.1 |
+| First half / second half | +$23.8k / +$171.7k | −1.5% / −1.2% | 3.7 / 12.8 |
+| Injected stress (6× spreads, halts, IV +15 vol pts, −4% gap, +3% gap) | +$297.3k | −1.4% | 6.0 |
+| Spreads ×3 for the whole period | +$145.9k | −1.5% | 5.9 |
+| Bootstrapped returns, two seeds (no timing edge) † | +$121.4k / +$243.0k | −1.3% / −1.6% | 5.4 / 4.9 |
+| 1-minute bars, live config (7 days) † | +$13.7k | −1.3% | 4.1 |
+
+These figures come from a rerun with the final code. Rows marked † are from the earlier version and were not rerun.
 
 **How to read this:**
 - **Vol is the engine.** Its edge exists because the simulator holds IV fixed whatever realised vol does. That makes the edge structural to this simulator, not something fitted to the data, which is why it survives bootstrapping.
-- **The size is model-dependent.** The second half's +$180k comes mostly from NVDA straddles across a large overnight gap. My replay prices options in trading time, as if no variance happens overnight, while the underlying still gaps. If the live simulator does it differently, returns will be much smaller.
-- **Expect the first-half numbers, not the totals:** about 1% a month with drawdown under 2%.
+- **The size is model-dependent.** The second half's +$172k comes mostly from NVDA straddles across a large overnight gap. My replay prices options in trading time, as if no variance happens overnight, while the underlying still gaps. If the live simulator does it differently, returns will be much smaller.
+- **Expect the first-half numbers, not the totals:** about 1.7% a month with drawdown under 2%.
 - **Mean reversion** has a small real edge: about +9 bp per trade after spreads, measured in [research_mr.py](research_mr.py).
-- **Trend** has no edge in this sample. It is kept at half weight as crash insurance.
+- **Trend** has no edge in this sample. It was kept at half weight as crash insurance, then switched off on the live server.
+
+**By market regime.** Average return per day, one sleeve at a time, with days split at the median SPY intraday volatility ([backtest_daily_returns.csv](backtest_daily_returns.csv), [notebook](../notebooks/portfolio.ipynb)):
+
+| Sleeve | Calm (30 days) | Volatile (30 days) |
+|---|---|---|
+| Mean reversion | +0.09% | −0.01% |
+| Vol | +0.06% | +0.50% |
+| Trend | −0.03% | +0.03% |
+
+The split uses the same day's volatility, so it describes the past and is not a trading signal.
 
 ## Running it
 

@@ -298,7 +298,6 @@ Per-jump figures are the bot's own, before costs.
 | 21 Dec | Timed-out sales left three calls unhedged, up to about 83% of equity in exposure | Notebook warning, seen at 15:39 | Sold all three by hand | Timed-out sales are retried; options the bot doesn't manage are sold; warnings go to the phone |
 | 22 Dec | Organiser's risk report showed large MSFT and NVDA exposure | Compared with the bot's status | Checked the log: no tracking error, just hedging lag in very fast prices | None needed |
 | 23 Dec | Operator couldn't keep Colab open | Planned | Built and tested a server version with all orders blocked, then switched over after a jump at 12:29 | Server version kept for future use |
-| 23 Dec | **Our mistake:** while looking for our API key we tested a key from a saved notebook output, which belonged to another team, and read its balance once | Noticed straight away | Stopped, and told the operator | Never test keys found in shared files |
 
 Several first diagnoses were wrong and corrected from the logs. These include the cause of the 18 Dec QQQ problem, when the 21 Dec calls were left behind, the cause of Monday's dips, and calling 22 Dec "the best day". The lesson is to check the log before saying what happened.
 

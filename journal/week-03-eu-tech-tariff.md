@@ -41,6 +41,19 @@ The EU announces a 50% tech tariff on the US. Scenarios stack: this comes **on t
 - **Hedge check in S1 + tariff** ($10k position loses about $640): the Kalshi fed-funds hedge pays **+$220**; short TLT only **+$58**, because yields fall on the tariff. TLT is ruled out.
 - → [research/2026-11-19_strategy-hike-plus-tariff.md](../research/2026-11-19_strategy-hike-plus-tariff.md), notebook sections 4–5. The week 3 answer is in section 3.
 
+### Data used
+- **IPO filing:** the third S-1 amendment (Nov 17): foreign revenue share and tariff risk factors. It gives no EU revenue figure.
+- **Tariff days:** daily returns for US tech, IPO, chip and European ETFs on 13 event days, 2018 to 2025.
+- **Rates and FX:** daily yields and EUR/USD from FRED.
+- **Expectations:** Polymarket and Kalshi snapshots at the Nov 17 close.
+
+Full list: [data-sources.md](data-sources.md).
+
+### Independent reading
+- Researched how tariffs treat goods and digital services differently.
+- Researched how the April 2025 tariffs affected the IPO market, including the Klarna and StubHub delays.
+- Researched why bond yields can fall on tariff news, and what that does to a rate hedge.
+
 ## 3. Thesis & strategy
 
 *Answer to week 3: "The EU announces a 50% tariff on US tech", on top of the week 2 +50bp hike. Information set: public as of the 2026-11-17 close.*
@@ -80,3 +93,9 @@ The EU announces a 50% tech tariff on the US. Scenarios stack: this comes **on t
 - [2026-11-17 Baseline update and tariff exposure](../research/2026-11-17_baseline-and-tariff-exposure.md)
 - [2026-11-18 Tariff-shock event study](../research/2026-11-18_tariff-shock-event-study.md)
 - [2026-11-19 Strategy under hike + tariff](../research/2026-11-19_strategy-hike-plus-tariff.md)
+
+## 5. Retrospective
+*Looking back from the 2026-12-23 close.*
+- **What held up:** testing the hedge under both shocks together. Shorting bonds looked fine for the hike alone and failed once the tariff was added.
+- **What I'd change:** the −4% estimate rests on a few retaliation days that were part of wider sell-offs. I'd show the range before the average.
+- **Open question:** Anthropic's EU revenue. My 8–15% is an assumption.
