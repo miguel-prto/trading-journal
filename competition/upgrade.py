@@ -49,7 +49,7 @@ def _upgrade(g):
         for k in after:
             print(f"{k:<20}{before[k]:>14,.0f}{after[k]:>14,.0f}")
         exec(code, g)
-        g["runner"] = g["start_bot"](g, token=old.hb_token, state_file=cfg["state_file"],
+        g["runner"] = g["start_bot"](g, token=old.hb_token, url=old.hb_url, state_file=cfg["state_file"],
                                      log_file=cfg["log_file"], events_file=cfg["events_file"])
         g["eng"] = g["runner"].eng
     except Exception as e:

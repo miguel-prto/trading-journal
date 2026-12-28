@@ -182,9 +182,9 @@ Size and beta were fixed at entry, because resizing every tick only paid the spr
 |---|---|---|---|---|---|---|---|
 | **Whole bot** | 14–23 Dec | $8,777B | 100% | **96** (112 for 17–23 Dec) | 9% | −1.98% | −2.99% (21 Dec) |
 | Straddles | 14–23 Dec | $8,037B | 88–99% | **98** (118 for 17–23 Dec) | 10% | −1.77% | −3.12% (22 Dec) |
-| Jump trade | 17–23 Dec | $563B | 6–10% | **40** | 24% | −0.88% | −1.39% (18 Dec) |
-| Mean reversion | 14–23 Dec | $175B | 1.5–2.7% | **26** (52 without 15 Dec) | 31% | −0.22% outside 15 Dec | −0.33% (18 Dec) |
-| Trend | 14–15 Dec | −$20k | −0.1% to −1.2% | **−9** | 3% | −0.40% | −1.10% (15 Dec) |
+| Jump trade | 17–23 Dec | $563B | 6–10% | **48** | 24% | −0.88% | −1.39% (18 Dec) |
+| Mean reversion | 14–23 Dec | $175B | 1.5–2.7% | **26** (52 without 15 Dec, 57 for 17–23 Dec) | 31% | −0.22% outside 15 Dec | −0.33% (18 Dec) |
+| Trend | 14–15 Dec | −$20k | −0.1% to −1.2% | **−19** | 3% | −0.40% | −1.10% (15 Dec) |
 
 Drawdowns per strategy are measured on that strategy's own contribution to equity. The straddles' worst (−3.12% on 22 Dec, at the 09:31 jump) was partly offset by the other strategies, so the whole bot fell only 1.07% then. Profit totals are dominated by the last day because of compounding, so the share of each day's profit is the fairer comparison.
 
@@ -244,7 +244,7 @@ The whole bot's Sharpe rose after the first two days. Three things changed: tren
 | **All** | **48** | **+1.76%** | **−0.10%** | **+2.43%** | **47 of 48** |
 
 Per-jump figures are the bot's own, before costs.
-- Overall it made $563B, 6–10% of each day's profit, with an annualised Sharpe of 40.
+- Overall it made $563B, 6–10% of each day's profit, with an annualised Sharpe of 48.
 - Between jumps it swung about 0.5% of equity either way. That's why its Sharpe is lower than the straddles' even though the jumps themselves almost never lost.
 - Its worst drawdown was −1.39% (18 Dec).
 - None of its safety rules ever fired: stop for the day after losing 2% of its size in one jump or 8% in total, no new trades in the last 25 minutes, close 12 minutes before the end.
@@ -264,7 +264,7 @@ Per-jump figures are the bot's own, before costs.
 **What it did (summary; full rules above):** followed price trends across ETFs and currencies, over 2, 4 and 8 trading days of replayed market history (minutes to hours of real time at the replay speed).
 
 **Results:**
-- Lost money on both days it ran: −$556 on 14 Dec and −$19.3k on 15 Dec. Its annualised Sharpe was −9.
+- Lost money on both days it ran: −$556 on 14 Dec and −$19.3k on 15 Dec. Its annualised Sharpe was −19.
 - Switched off at about 11:10 on 15 Dec and never switched back on.
 - In a market that jumps and snaps back every 24 minutes, a trend tends to reverse at the next jump.
 

@@ -14,9 +14,9 @@ drive.mount('/content/drive')
 ## Cell 2: start the bot
 ```python
 %run qtc_engine.py
-runner = start_bot(globals(), token="<TOKEN>", state_file="qtc_state_day2.pkl")
+runner = start_bot(globals(), token="<TOKEN>", url="http://<server-ip>:8787/hb", state_file="qtc_state_day2.pkl")
 ```
-Replace `<TOKEN>`, including the `< >`. Keep the same `state_file` every day.
+Replace `<TOKEN>` and `<server-ip>`, including the `< >`. Keep the same `state_file` every day.
 
 Before trading, it:
 1. refuses to start if a bot is already running in this notebook;

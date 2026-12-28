@@ -94,5 +94,5 @@ The full stack (hike + tariff + NATO) is worth about **−7%** from Nov 24 (ANT 
 ## 5. Retrospective
 *Looking back from the 2026-12-23 close.*
 - **What held up:** separating the headline from the exposure. NATO news barely moved US tech in past events.
-- **What didn't:** waiting until after Dec 15 to buy. ANT rose about 34% by Dec 1 while I had no position.
+- **What didn't:** waiting until after Dec 15 to buy. ANT rose about 35% by Dec 1 while I had no position.
 - **What I'd change:** open a small position when the trigger fires and add after the event. Later weeks use this rule.

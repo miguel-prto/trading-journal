@@ -15,7 +15,7 @@ A tornado hits America and 25% of data centres are wiped out. Scenarios stack: t
   - $81.91 → low **$73.85** (Nov 25) → **$110.76** (1.33× offer); +15.9% on Nov 30.
   - Drivers reported: an AI rebound, **MSCI inclusion** (effective Dec 1) and revenue forecasts.
   - Realised vol about 137%.
-- **The week 4 deferral missed the rally** (about +34% between the trigger and Dec 1). The **week 2 bearish trigger (≥ 1.3× offer) is now met on price.**
+- **The week 4 deferral missed the rally** (about +35% between the trigger and Dec 1). The **week 2 bearish trigger (≥ 1.3× offer) is now met on price.**
 - **Fed:** December +25bp 93.5%, >+25bp 4.5%; 10y 5.06%.
 - **Compute footprint** (pre-cutoff reporting):
   - Project Rainier spans **Indiana, Mississippi and Pennsylvania**.
@@ -70,7 +70,7 @@ Stacked with the hike, tariff and NATO cut: **−8% to −21% (central −13%)**
    - A **105/85 January put spread** has positive EV under the stacked scenario (+$2.44 on $9.19 central, if priced at realised vol).
    - Buy at ≤ 1% of book **only if implied vol ≤ realised vol (about 137%)**. Otherwise stand aside.
 2. **Persistent vs reversible:** the tornado leg justifies holding through the rebuild news flow. The tariff leg still requires exiting before negotiation dates.
-3. **Process fix from week 4:** stage entries around dated events instead of waiting flat. Waiting cost the whole +34% rally.
+3. **Process fix from week 4:** stage entries around dated events instead of waiting flat. Waiting cost the whole +35% rally.
 4. **The stacked Fed hike is now the weakest assumption:** a disaster this size makes a +50bp hike unlikely.
 
 ### What doesn't change

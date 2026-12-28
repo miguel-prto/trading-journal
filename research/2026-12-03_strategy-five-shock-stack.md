@@ -42,7 +42,7 @@ The week 2 rule: a put spread across the Dec 9 FOMC and the Dec 15 unlock **only
 
 ## What the week 4 deferral taught
 
-- The week 4 rule deferred the bullish entry until after Dec 15 to avoid three dated negatives. **ANT then rose 34% in five sessions on index inclusion and an AI rebound.** The cost was the right tail, which is precisely what the base rates said was fat (positive skew).
+- The week 4 rule deferred the bullish entry until after Dec 15 to avoid three dated negatives. **ANT then rose 35% in four sessions on index inclusion and an AI rebound.** The cost was the right tail, which is precisely what the base rates said was fat (positive skew).
 - **Refinement:** when a trigger fires and the reason to wait is a *known, dated* event, **enter a smaller position now and add after the event**, rather than waiting with nothing. Staging the entry keeps some exposure to the right tail.
 
 ## What would prove this wrong

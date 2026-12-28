@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Trading Journal: Miguel Prieto, career26 Quant Academy</title>
+<style>
+@page { size: A4; margin: 14mm 17mm 15mm; @bottom-left { content: "Trading Journal · Miguel Prieto"; font: 7.5pt "Segoe UI"; color: #777 } @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt "Segoe UI"; color: #777 } }
+* { box-sizing: border-box }
+body { font: 9.2pt/1.4 "Segoe UI", sans-serif; color: #191919; margin: 0 }
+h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 1mm; font-weight: 600 }
+h2 { font-size: 13.5pt; font-weight: 600; margin: 5mm 0 1.4mm; padding-top: 1.8mm; border-top: 1.2pt solid #257de0; break-after: avoid }
+h3 { font-size: 10.4pt; font-weight: 600; margin: 4mm 0 .8mm; break-after: avoid }
+p { margin: 0 0 1.8mm; orphans: 3; widows: 3 }
+ul { margin: 0 0 2mm; padding-left: 4.6mm } li { margin: 0 0 .8mm }
+a { color: #1a5fb4; text-decoration: none }
+.sub { color: #555; margin-bottom: 4mm }
+table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 3mm; font-size: 8.4pt; line-height: 1.35 }
+th { text-align: left; font-weight: 600; border-bottom: .9pt solid #555; padding: 1mm 2mm 1mm 0; vertical-align: bottom }
+td { border-bottom: .4pt solid #d5d5d5; padding: 1mm 2mm 1mm 0; vertical-align: top }
+tr, table { break-inside: avoid } thead { display: table-header-group }
+.n { text-align: right; white-space: nowrap }
+figure { margin: 2mm 0 3mm; break-inside: avoid } figure img { width: 100%; display: block }
+figcaption { font-size: 8.4pt; color: #444 }
+.cols { display: flex; gap: 6mm; align-items: flex-start; break-inside: avoid } .cols > * { flex: 1; min-width: 0 }
+.wk h3 { break-after: avoid } .wk p { margin-bottom: 1.1mm }
+.links { font-size: 8.2pt; font-weight: 400; color: #666 }
+</style>
+</head>
+<body>
+
+<h1>Trading Journal</h1>
+<p class="sub">Miguel Prieto · career26 Quant Academy, autumn 2026 · 3 November to 23 December 2026<br>
+Full repository (notebooks, data, code, research notes): <a href="https://github.com/miguel-prto/trading-journal">github.com/miguel-prto/trading-journal</a></p>
+
+<p>This journal follows one asset, Anthropic (ANT), from before its IPO through its first 24 trading days. From week 2, each week added a hypothetical shock on top of the previous ones. The result is a book of four strategies, each tied to a market regime.</p>
+<ul>
+<li><b>What worked:</b> not buying the open, which avoided a 26.5% fall in four days, and testing each hedge under all the shocks together, which ruled one out.</li>
+<li><b>What didn't:</b> my timing. I waited for a dated risk to pass and missed a 35% rally. A week later I set up a put spread that would have lost 98% of its cost.</li>
+<li><b>What I changed:</b> a trade now needs a dated catalyst as well as a price level, and I enter in two halves.</li>
+<li><b>Competition:</b> my bot turned $1M into $8.78T of simulated money with a worst drawdown of 2.99%. Nearly all of it came from how the simulator priced options, so I don't count it as evidence of a real edge.</li>
+</ul>
+<p>Market prices are real up to each week's cutoff, and nothing later was used. The weekly shocks are hypothetical. The ANT book is a paper plan: its trades were priced, not placed. AI (Claude) did much of the research, testing and coding behind it.</p>
+
+<h2>1. The portfolio</h2>
+<table>
+<thead><tr><th style="width:13%">Regime</th><th style="width:30%">How I recognise it</th><th style="width:21%">Strategy</th><th>Status on 23 December</th><th class="n">Max loss,<br>% of book</th></tr></thead>
+<tr><td><b>Calm</b></td><td>QQQ 20-day volatility below its one-year median, no major event due</td><td><b>1. Correlated-stock pairs</b></td><td>Rules ready. ANT itself needs about 60 days of prices first</td><td class="n">1.0</td></tr>
+<tr><td><b>Volatile</b></td><td>No clear direction, and ANT options imply less movement than ANT has been making</td><td><b>2. Delta-hedged ANT straddle</b></td><td>Only just qualifies: implied is 0.79× realised, limit 0.80×</td><td class="n">0.5</td></tr>
+<tr><td><b>Shock</b></td><td>A macro or sector event with a date</td><td><b>3a. ANT put spread</b></td><td>Price and volatility rules met. I'd trade it only if the stacked shocks happen</td><td class="n">1.0</td></tr>
+<tr><td><b>Recovery</b></td><td>ANT closes below its offer, then holds through an unlock</td><td><b>3b. ANT call spread</b></td><td>Not triggered</td><td class="n">1.0</td></tr>
+<tr><td><b>Any</b></td><td>Two venues price the same event differently</td><td><b>4. Prediction-market pairs</b></td><td>Closed. Paid $1 as designed at the IPO</td><td class="n">–</td></tr>
+<tr><td></td><td></td><td>Scenario hedges</td><td>Used only alongside an open position</td><td class="n">0.25</td></tr>
+<tr><td colspan="4"><b>Total if everything lost at once</b> (limit set in week 1: 5%). The rest stays in cash.</td><td class="n"><b>3.75</b></td></tr>
+</table>
+<p><b>How they fit together.</b> In a sharp fall the put spread and the straddle both gain. In a sharp rise the straddle offsets some of the put spread's loss. A quiet market hurts both, and that is when pairs should do best. The shared weakness is AI sentiment, which can move every name in the book on the same day. The pairs figure is a target, because an overnight gap can jump past a stop.</p>
+<figure><img src="ant.svg" alt="ANT closing price from 19 November to 23 December 2026 with the journal's decision points">
+<figcaption><b>Figure 1.</b> ANT since listing. Both of my triggers fired within a week of each other, and both times the price went against my decision.</figcaption></figure>
+
+<h2>2. The strategies</h2>
+
+<h3>Strategy 1: correlated-stock pairs (calm markets)</h3>
+<p><b>Idea.</b> Two stocks with a business link drift apart and come back. I'd trade AMD, AVGO or TSM against the chip ETF SMH, and AMZN or GOOGL against QQQ, beta-hedged so a general market move matters little.</p>
+<p><b>Rules.</b> Enter when the gap is 2.5 standard deviations from normal, exit when it closes, stop at 4.5. Stop trading in a shock, when correlations jump and gaps keep widening.</p>
+<p><b>How it developed.</b> In week 1 I wanted a listed stock to stand in for Anthropic and found none. Hedging $1 of Anthropic would have taken $14–20 of Amazon. I set a test for later: a daily correlation above 0.5. On 23 December SpaceX and AMD (0.57 each) led the names that passed, but with 23 daily returns the margin of error is about ±0.42, so ANT stays out for now. Building the same strategy for the competition taught me to fix the size at entry. Resizing on every tick only paid the spread.</p>
+
+<h3>Strategy 2: delta-hedged ANT straddle (volatile markets)</h3>
+<p><b>Idea.</b> Buy a call and a put at the same strike and trade ANT shares against them. The position earns from the size of the moves, whichever way they go.</p>
+<p><b>Rules.</b> Buy only when implied volatility is below 0.8 times 20-day realised volatility. Re-hedge when the shares held drift about 30% from target: more often pays too much in spreads, less often leaves a directional bet.</p>
+<p><b>Numbers.</b> Implied volatility is about 77%, against 97% realised. A 155 straddle expiring 29 January costs about $30, or 20% of the share price. It would be worth $37.73 if volatility stayed at 97%, and $23.41 if it fell to 60%. That fall is the main risk, because new listings tend to calm down.</p>
+
+<h3>Strategy 3: ANT option spreads around dated events (shock and recovery)</h3>
+<p><b>Idea.</b> Take a directional view only when there is an event to cause the move, and fix the loss in advance. The 19 comparable IPOs in the sample had no reliable direction after day one, but they had a few very large winners. That rules out naked shorts.</p>
+<table>
+<thead><tr><th style="width:22%">Trade</th><th>Trigger</th><th style="width:19%">Cost / max gain</th><th style="width:29%">Expected value</th></tr></thead>
+<tr><td><b>Put spread 145/115</b>, 29 Jan</td><td>ANT at 1.3× offer or more, implied volatility no higher than realised, and a dated catalyst</td><td>$9.25 / $20.75</td><td>−$0.45 with no shock; <b>+$6.92</b> under all five shocks</td></tr>
+<tr><td><b>Call spread 155/185</b>, 29 Jan</td><td>ANT closes below its offer, then holds through an unlock. Strikes reset to the price at the time</td><td>$9.00 / $21.00</td><td>Not modelled: the trigger hasn't fired since the rule was rewritten</td></tr>
+</table>
+<p><b>Exits for the put spread.</b> Take profit at $20, close before any tariff negotiation date, and otherwise close by 28 January. The second half goes on only after the 5 January unlock, and only if the triggers still hold.</p>
+<p><b>How it developed.</b> The first version (105/85, week 5) used price and volatility alone. "1.3× the offer" told me ANT was expensive, not that it was about to fall. It then rose another 38%.</p>
+
+<h3>Strategy 4: prediction-market pairs (any market, closed)</h3>
+<p>Buy "IPO before 1 January" on Kalshi and "no IPO by 31 December" on Polymarket when the two cost less than the $1 they must pay. My first version was wrong. A 3.5-cent gap on the 1 December contracts turned out to be the bid-ask spread. Using prices I could trade on Kalshi, the January pair showed more than 1 cent of edge on 7–10 of 32 days. That is real but small, so I treated these markets mainly as a source of information and hedges.</p>
+
+<h3>Derivatives I used or ruled out</h3>
+<table>
+<thead><tr><th style="width:33%">Instrument</th><th style="width:13%">Verdict</th><th>Reason</th></tr></thead>
+<tr><td>Kalshi "Fed upper bound above 4.25%"</td><td><b>Use</b></td><td>Pays only if the Fed hikes more than expected. About $30 of contracts netted +$220 when a $10,000 ANT position lost $640 to the hike and tariff together</td></tr>
+<tr><td>Short long-dated Treasuries (TLT)</td><td><b>Rejected</b></td><td>Worked for the hike alone, but netted only +$58 with the tariff added, because yields fall on tariff news</td></tr>
+<tr><td>Naked short ANT or short calls</td><td><b>Never</b></td><td>ANT rose 35% in the four sessions after 24 November</td></tr>
+<tr><td>Pre-IPO vehicles (SPVs)</td><td><b>Rejected</b></td><td>Stacked fees, a long lock-up and transfer risk. They broke even only 15–25% below the expected IPO price</td></tr>
+<tr><td>Polymarket valuation markets after listing</td><td><b>Avoid</b></td><td>They settle on a private-market price, not on ANT's</td></tr>
+</table>
+
+<h2>3. Six weeks of scenarios</h2>
+<p>Condensed from the weekly logs. From week 2, each shock stacks on the earlier ones, and the percentage in each heading is the central estimate of its effect on ANT. “Looking back” was written after the 23 December close.</p>
+
+<div class="wk"><h3>Week 1: how to trade the Anthropic IPO <span class="links">· <a href="https://github.com/miguel-prto/trading-journal/blob/main/journal/week-01-anthropic-ipo.md">entry</a> · <a href="https://github.com/miguel-prto/trading-journal/blob/main/notebooks/week-01_ipo.ipynb">notebook</a></span></h3>
+<p>Went through 19 comparable IPOs first. Investors with an allocation made a median 38% on day one, but buying the open and selling the close made about 1%, and the very largest deals gained only around 10%. Less exciting than the hype suggests. Buying the open doesn't look worth it.</p>
+<p>First guess: ANT would be weakest around days 20–80, when staged unlocks bring new shares to the market. Tested that guess and it was wrong. The median return over days 18–55 was +14%, so the idea is out. One correction too: the implied first-day gain is 12–23%, not 7%, because the first figure mixed fully diluted and outstanding share counts.</p>
+<p><b>Plan.</b> Ask for an allocation and stay away from the open. Sell half at the first close and stop the rest at the offer. After that, only spreads.</p>
+<p><b>Looking back.</b> ANT priced at $83, opened at $111.50 and closed at $97.17. The exit rules would have made 7.9% on an allocation, against 84% for holding to 23 December. Selling that early was too cautious. Next time, keep a small part of a winner with a wider stop.</p></div>
+
+<div class="wk"><h3>Week 2: the Fed raises rates by 0.5% (−2.5%) <span class="links">· <a href="https://github.com/miguel-prto/trading-journal/blob/main/journal/week-02-fed-hike.md">entry</a> · <a href="https://github.com/miguel-prto/trading-journal/blob/main/notebooks/week-02_fed-hike.ipynb">notebook</a></span></h3>
+<p>How much of a 0.5% hike would actually be news? Kalshi already puts a 0.25% rise in December at 84%, so the surprise is only about 0.24%. That should matter more than the size of the hike.</p>
+<p>Three ways of putting a number on it, and they don't agree: about −0.5% from the 96 Fed days since 2015, about −2% from published research, and as much as −3.9% from a discounted cash flow model. Settled on −2.5%, somewhere in the middle. The surprising part is ANT's duration of 16–22 years, which means most of its value is a bet on the distant future. An emergency hike before pricing would be a different story, probably closer to −8%.</p>
+<p><b>Plan.</b> Same direction as before. The put spread now has dates to aim for (the Fed on 9 December, then the unlock a week later), and the Kalshi contract covers a bigger hike than expected.</p>
+<p><b>Looking back.</b> The Fed delivered the expected 0.25%, so the hedge would have expired worthless. No complaints: the risk it covered didn't happen.</p></div>
+
+<div class="wk"><h3>Week 3: the EU puts a 50% tariff on US tech (−4.0%) <span class="links">· <a href="https://github.com/miguel-prto/trading-journal/blob/main/journal/week-03-eu-tech-tariff.md">entry</a> · <a href="https://github.com/miguel-prto/trading-journal/blob/main/notebooks/week-03_eu-tech-tariff.ipynb">notebook</a></span></h3>
+<p>Sounds terrible for a US tech company, but probably isn't, at least directly. The filing doesn't give EU revenue, so 8–15% of sales is a guess. On that basis the tariff costs only about 1% in lost revenue. The market's mood looks like the bigger threat.</p>
+<p>Past tariff days point the same way. QQQ fell 4.3% on average when a foreign government hit back at the US, and rose 4.7% when tensions eased. The rebound is the part to respect: a bearish trade could be right and still lose. The EU has never done this to US tech, so −4% is a best guess, not a measurement.</p>
+<p><b>Plan.</b> Close bearish positions before any negotiation date. Drop the TLT hedge, which stops working once the tariff is added, and keep Kalshi. The IPO could also slip, as Klarna's and StubHub's did in April 2025.</p>
+<p><b>Looking back.</b> The −4% leaned on three retaliation days, one of them inside a wider sell-off. The range (−2% to −6%) should have come first.</p></div>
+
+<div class="wk"><h3>Week 4: the US cuts its NATO contribution by a further 10% (−0.5%) <span class="links">· <a href="https://github.com/miguel-prto/trading-journal/blob/main/journal/week-04-nato-cut.md">entry</a> · <a href="https://github.com/miguel-prto/trading-journal/blob/main/notebooks/week-04_nato-cut.ipynb">notebook</a></span></h3>
+<p>A huge headline with very little in it for ANT. In eight past security shocks US tech barely moved, while Rheinmetall gained 3.8% on average. The one link that makes sense is indirect: a rift with Europe probably makes the EU tariff more likely to last. Worth less than 1%.</p>
+<p>The price is the bigger news. ANT closed at $81.91, below its $83 offer after only four days of trading, and that triggers the call spread. Tempting, but the Fed, the 15 December unlock and the tariff headlines are all still ahead. Better to wait.</p>
+<p><b>Plan.</b> Stay out until after 15 December. If ANT is still at or below the offer and holds up through the unlock, buy a small call spread.</p>
+<p><b>Looking back.</b> Waiting was the wrong call. ANT rose 35% in the next four sessions with no position on. New rule: open a small position when the trigger fires and add after the event.</p></div>
+
+<div class="wk"><h3>Week 5: a tornado destroys 25% of US data centres (−6.6%) <span class="links">· <a href="https://github.com/miguel-prto/trading-journal/blob/main/journal/week-05-datacentre-tornado.md">entry</a> · <a href="https://github.com/miguel-prto/trading-journal/blob/main/notebooks/week-05_datacentre-tornado.ipynb">notebook</a></span></h3>
+<p>ANT is at $110.76, so last week's decision to wait has already cost the whole rally. Frustrating, but useful for the rules.</p>
+<p>On to the tornado. What would Anthropic give up first? Most likely training, because serving customers is what pays. Revenue would hold and the next models would slip. Nobody outside knows exactly where all its computing power sits, so the model tries losses from 15% to 45%. That gives a delay of 2–12 months, worth −1.5% to −15%, with −6.6% as the central guess. The closest precedent is the 2011 Thailand floods, when Seagate, the less-damaged disk maker, rose 55%. So the real question is who keeps their capacity. And unlike a tariff, a headline can't undo this one.</p>
+<p><b>Plan.</b> At 1.33× its offer, ANT hits the bearish trigger. Buy a 105/85 put spread for $9.19, with at most 1% of the book, but only if implied volatility is no higher than realised. No option prices to check that with yet, which is a real gap.</p>
+<p><b>Looking back.</b> By 23 December that spread would have been worth $0.22. Index buying was on the list of risks, and Nasdaq-100 entry is what followed, but the size never reflected it.</p></div>
+
+<div class="wk"><h3>Week 6: the Bank of Japan cuts rates to 0% (−2.3%) <span class="links">· <a href="https://github.com/miguel-prto/trading-journal/blob/main/journal/week-06-boj-zero.md">entry</a> · <a href="https://github.com/miguel-prto/trading-journal/blob/main/notebooks/week-06_boj-zero.ipynb">notebook</a></span></h3>
+<p>The odd thing here is the timing. The Bank of Japan raised rates to about 1.5% only five days ago, so a cut to 0% would make everyone ask what broke.</p>
+<p>Three ways it could go, with odds that are guesses. Cheap yen borrowing lifts US tech for a while (+2.5%, 45% likely). The cut hurts the bank's credibility and long-term rates rise (−2.7%, 30%). Or the yen snaps back and everyone who borrowed in it has to sell at once (−10.5%, 25%). The last one is the real worry: in July–August 2024 it took QQQ down 13%. The average of −2.3% hides that completely.</p>
+<p>Could a hedge wait until the yen starts moving? Apparently not. After 52 past signals, QQQ returned +0.2% over the next ten days, against +0.5% normally. That gap is too small to act on, so the hedge has to be in place beforehand.</p>
+<p><b>Plan.</b> No trade on the cut alone, because a 7% edge is smaller than the error in those odds. All five shocks together take ANT down about 15%, to $130. In that case, buy the 145/115 put spread in two halves of 0.5% of the book.</p></div>
+
+<h2>4. Data</h2>
+<table>
+<thead><tr><th style="width:39%">Source</th><th style="width:20%">Frequency</th><th style="width:23%">Period</th><th>Used in</th></tr></thead>
+<tr><td>ANT prices</td><td>Daily</td><td>19 Nov – 23 Dec (24 days)</td><td>Weeks 4–6</td></tr>
+<tr><td>ANT and 16 related stocks</td><td>Hourly closes</td><td>19 Nov – 23 Dec (162 bars)</td><td>Strategies 1, 2</td></tr>
+<tr><td>ANT option trades (88 contracts, 15 used)</td><td>Single trades, matched to ANT's price in the same minute</td><td>23 Dec</td><td>Strategies 2, 3</td></tr>
+<tr><td>19 comparable IPOs, Facebook to SpaceX</td><td>Daily</td><td>2012 – Nov 2026</td><td>Week 1</td></tr>
+<tr><td>Kalshi IPO contracts, bid and ask</td><td>Hourly</td><td>1 Oct – 3 Nov</td><td>Strategy 4</td></tr>
+<tr><td>Polymarket valuation and date contracts</td><td>Daily, then weekly snapshots</td><td>2 Jun – 24 Nov</td><td>Weeks 1–4</td></tr>
+<tr><td>Kalshi Fed and Bank of Japan odds</td><td>Snapshot per scenario</td><td>10 Nov – 23 Dec</td><td>Weeks 2–6</td></tr>
+<tr><td>US yields, euro (FRED); ETFs on event days</td><td>Daily</td><td>2014 – 2026</td><td>Weeks 2–4</td></tr>
+<tr><td>Japanese yields, yen, Nikkei, SoftBank, VIX</td><td>Daily</td><td>1998 – 23 Dec 2026</td><td>Week 6</td></tr>
+<tr><td>US stocks and ETFs for the competition backtest</td><td>5-minute bars</td><td>11 Sep – 4 Dec (60 days)</td><td>Competition only</td></tr>
+<tr><td><b>Qualitative:</b> S-1, three amendments and final prospectus</td><td>Per filing, with quarterly results</td><td>26 Oct – 18 Nov</td><td>All weeks</td></tr>
+<tr><td><b>Qualitative:</b> news, central bank and NATO statements</td><td>Per event</td><td>2018 – 2026</td><td>Weeks 2–6</td></tr>
+</table>
+<p><b>Preparation.</b> Each week's data is frozen at its cutoff and adjusted for stock splits. US and Japanese series are matched on days both traded, and ANT bars showing the $83 offer before trading had opened are removed. ANT uses hourly as well as daily prices because 24 days give only 23 daily returns.</p>
+<p><b>Limits.</b> ANT's volatility, beta and correlations are rough. Its option data is one day of trades, not a full set of quotes. Kalshi prices are quotes I could trade on; Polymarket's are mid prices.</p>
+
+<h2>5. Backtesting the portfolio</h2>
+<p>This covers the four strategies in section 1. The competition bot was tested separately (section 6).</p>
+<table>
+<thead><tr><th style="width:15%">Strategy</th><th style="width:33%">Method I'd use</th><th style="width:25%">Period and frequency</th><th>Why</th></tr></thead>
+<tr><td><b>1. Pairs</b></td><td>Walk forward: fit the hedge ratio on past data, trade the next month, roll on. Include spreads and commission</td><td>5 years, hourly, including 2022 and April 2025</td><td>Avoids choosing settings with hindsight. A calm sample would hide losses in shocks</td></tr>
+<tr><td><b>2. Straddle</b></td><td>Buy at the quoted ask, hedge at each close, compare 10%, 30% and 50% bands</td><td>Hourly prices and daily option chains since listing: ANT, CRWV, ARM, RDDT</td><td>Hedging cost decides the result. Theoretical prices would flatter it</td></tr>
+<tr><td><b>3. Spreads</b></td><td>Event study for the size and spread of the move, then simulate the option payoff</td><td>Daily, 8 to 96 past events per scenario</td><td>ANT has 24 days of history, so similar events are the best evidence</td></tr>
+<tr><td><b>4. Prediction markets</b></td><td>Replay bid and ask with fees, requiring both sides to fill</td><td>Hourly, the month before the event</td><td>Mid prices create profits nobody can trade</td></tr>
+</table>
+<p>I'd compare all of them with cash and with holding QQQ, and report calm and volatile periods separately. The event studies for strategy 3 and the quote replay for strategy 4 are done. The full tests of strategies 1 and 2 are not, so their rules are still unproven on these stocks.</p>
+
+<h2>6. The trading competition, 14–23 December</h2>
+<p>This is separate from the portfolio above, and ANT wasn't part of it. I ran an automated bot on the academy's simulator, which replayed real prices about 60 times faster than real time and added sudden jumps. It ran three strategies under one risk layer, plus a fourth that came from studying recordings of the simulator's prices.</p>
+<h3>Test before the competition</h3>
+<div class="cols">
+<figure><img src="regime.svg" alt="Average daily return of the bot's pairs, straddles and trend strategies in calm and volatile markets"></figure>
+<div><p style="margin-top:3mm"><b>Figure 2.</b> The bot's average daily return by strategy, on 60 days of real 5-minute prices for US stocks, ETFs and currencies. Days are split at the median SPY intraday volatility.</p>
+<ul><li>All three together made 19.8% with a 1.5% worst drawdown. I don't expect that in a real market: option prices were simulated at a fixed volatility, and three days made 44% of the straddle profit.</li>
+<li>Pairs earned in calm markets and straddles in volatile ones. That fits the regimes in section 1, but it's only a hint, because none of this was tested on ANT.</li>
+<li>The split uses the same day's volatility, so it describes the past and isn't a signal.</li></ul></div>
+</div>
+<h3>Live results</h3>
+<div class="cols">
+<figure><img src="equity.svg" alt="Simulated equity by trading day on a log scale, from 1 million to 8.78 trillion dollars"><figcaption><b>Figure 3.</b> Equity from the bot's logs. No day ended with a loss.</figcaption></figure>
+<div><table style="margin-top:2mm">
+<thead><tr><th>Strategy</th><th class="n">Share of<br>daily profit</th><th class="n">Sharpe*<br>all days</th><th class="n">Sharpe*<br>17–23 Dec</th></tr></thead>
+<tr><td><b>Delta-hedged straddles</b> on five names, 1% of equity each, closed at +60%</td><td class="n">88–99%</td><td class="n">98</td><td class="n"><b>118</b></td></tr>
+<tr><td><b>Jump trade:</b> bet that prices return to their calm level at the next jump (from 17 Dec)</td><td class="n">6–10%</td><td class="n">48</td><td class="n"><b>48</b></td></tr>
+<tr><td><b>Mean-reversion pairs</b></td><td class="n">1.5–2.7%</td><td class="n">26</td><td class="n"><b>57</b></td></tr>
+<tr><td><b>Trend</b> (stopped 15 Dec, no edge)</td><td class="n">negative</td><td class="n">−19</td><td class="n">off</td></tr>
+<tr><td><b>Whole bot</b></td><td class="n">100%</td><td class="n">96</td><td class="n"><b>112</b></td></tr>
+</table>
+<p style="font-size:8.2pt;color:#444">*Annualised from 5-minute returns, over the days each strategy ran. From 17 December the bot ran with its final set of strategies. The 26 is pulled down by a profit-log error on 15 December. Useful only for comparing these strategies with each other.</p></div>
+</div>
+<p><b>Why the numbers are so large.</b> The simulator priced options at a fixed 20–30% volatility while its prices moved at about 480% a year, so a hedged straddle was almost riskless. I reported this to the organisers on 15 December, and they said I could keep using it.</p>
+
+<h3>Decisions I'd defend</h3>
+<ul>
+<li><b>Smaller size.</b> On 15 December I cut each straddle from 2% to 1% of equity to protect gains. Replays at 1.5% made far more, but with drawdowns about 40% deeper.</li>
+<li><b>One rule for changing settings.</b> A change had to improve return, drawdown and Sharpe on every recorded day. Ten variants were tested on 17 December. None passed, so nothing changed.</li>
+<li><b>Evidence before money.</b> The jump trade was replayed on two recorded days and paper traded for three jumps before going live at 25% of equity. It then made money on 47 of 48 live jumps.</li>
+<li><b>Layered risk limits.</b> Sizes shrink from a 1.5% drawdown, and everything closes at 8%. The deepest fall was 2.99%.</li>
+</ul>
+
+<h3>What went wrong</h3>
+<table>
+<thead><tr><th style="width:8%">Date</th><th style="width:48%">Problem</th><th>Fix</th></tr></thead>
+<tr><td>15 Dec</td><td>An analysis script overwrote a variable the live bot used, so hedging stopped for 12 minutes. Later, two bots ran at once</td><td>Scripts no longer share names with the bot. It refuses to start if another is running</td></tr>
+<tr><td>17 Dec</td><td>Colab disconnected while I was away, and positions stayed open overnight</td><td>Moved the bot to my own server on 23 December</td></tr>
+<tr><td>18 Dec</td><td>The simulator undid confirmed trades, and the bot spent four hours hedging a straddle it no longer owned</td><td>The bot checks its records against the account on every tick</td></tr>
+<tr><td>21 Dec</td><td>Timed-out sales left three calls unhedged, up to 83% of equity. They happened to gain, which was luck. I missed two warnings in the notebook</td><td>Failed sales are retried, and warnings go to my phone</td></tr>
+</table>
+<p><b>Main lesson.</b> The problems on 18 and 21 December were the same mistake: the bot trusted its own record over what the account held. Details are in the <a href="https://github.com/miguel-prto/trading-journal/blob/main/competition/TAKEAWAYS.md">full review</a> and the <a href="https://github.com/miguel-prto/trading-journal/blob/main/competition/CHANGELOG.md">day-by-day log</a>.</p>
+
+<h2>7. What I'd do differently</h2>
+<ul>
+<li><b>Test triggers for timing as well as price.</b> A high price without a catalyst is why the week 5 trade failed.</li>
+<li><b>Size for the listed risk that would hurt most.</b> Writing down "index buying" didn't help, because I didn't act on it.</li>
+<li><b>Collect option prices from the first day they trade.</b> I couldn't check implied volatility until week 6.</li>
+<li><b>Show ranges before averages.</b> Several of my estimates rest on 3–8 past events.</li>
+</ul>
+
+<h2>8. Independent reading</h2>
+<ul>
+<li><b>Rate surprises:</b> Bernanke and Kuttner (2005), <i>What Explains the Stock Market's Reaction to Federal Reserve Policy?</i> Separating the expected part of a hike from the surprise shaped week 2 and every scenario after it.</li>
+<li><b>IPO performance:</b> Jay Ritter's IPO data (University of Florida), on first-day gains and weak long-run returns. Compared here with the 19 IPOs in week 1.</li>
+<li><b>Options:</b> Black-Scholes, implied against realised volatility, and how often to hedge once costs are included. This is what exposed the simulator's fixed volatility.</li>
+<li><b>Carry trades:</b> the yen unwinds of 2007, 2008 and 2024, and why the currency move is no early warning.</li>
+<li><b>Position sizing:</b> Kelly, and why to use only a quarter of it when the edge is uncertain.</li>
+<li><b>Market structure:</b> staged lock-ups, SPV fees, prediction-market settlement rules, and supply shocks such as the 2011 Thailand floods.</li>
+</ul>
+<p>Sources for each claim are linked in the 21 <a href="https://github.com/miguel-prto/trading-journal/tree/main/research">research notes</a>.</p>
+</body>
+</html>

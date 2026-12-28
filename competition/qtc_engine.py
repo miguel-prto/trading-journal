@@ -1861,15 +1861,17 @@ def option_price_ratio(broker, unds=("SPY", "QQQ", "AAPL", "MSFT", "NVDA"), trie
     return float(np.median(out)) if len(out) >= 3 else None
 
 
-def start_bot(g, token=None, url="http://143.47.38.17:8787/hb", state_file=None, premium=None,
+def start_bot(g, token=None, url=None, state_file=None, premium=None,
               close_et=None, check_secs=40, **overrides):
     """Check the server, account and option pricing, then start trading. Use from the notebook:
         runner = start_bot(globals(), token="...")
-    premium: straddle size per name (0.01 = 1%). close_et: session end in New York time, "HH:MM"."""
+    token, url: your watchdog, e.g. url="http://<server-ip>:8787/hb". premium: straddle size per name (0.01 = 1%). close_et: session end in New York time, "HH:MM"."""
     if any(t.name == "qtc-engine" and t.is_alive() for t in threading.enumerate()):
         raise RuntimeError("A bot is already running. Run runner.stop() first: two bots would double-trade.")
     if token and ("<" in token or ">" in token):
         raise ValueError("Remove the < > around the token.")
+    if token and not url:
+        raise ValueError('Give the watchdog address too: url="http://<server-ip>:8787/hb".')
     cfg = dict(CONFIG_LIVE, **overrides)
     for k, v in (("state_file", state_file), ("vol_premium_frac", premium), ("session_close_et", close_et)):
         if v is not None:

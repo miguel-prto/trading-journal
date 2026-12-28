@@ -92,7 +92,7 @@ This is the core of the weekly journal.
 | Polymarket NO on "close above IPO price" | Hedge for an IPO allocation | Useful only before listing |
 | Polymarket valuation markets | Hedge for ANT | **Avoid** after listing: they settle on a private-market price, not ANT's |
 | Short TLT | Hedge for higher rates | **Rejected in week 3:** yields fall on tariff news, which cancels the hedge |
-| Naked short ANT or naked short calls | Bearish view | **Never:** ANT rose 34% in five sessions |
+| Naked short ANT or naked short calls | Bearish view | **Never:** ANT rose 35% in four sessions |
 | Yen options or futures | Bank of Japan scenario | Outside this book, and the snapback risk is the worst of all |
 | Pre-IPO SPVs and forwards | Early access to Anthropic | **Rejected in week 1:** fees, lock-up and transfer risk |
 

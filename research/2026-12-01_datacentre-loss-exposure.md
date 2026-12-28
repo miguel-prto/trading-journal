@@ -19,7 +19,7 @@
 - **Fed (Kalshi, Dec 1):** December +25bp 93.5%, >+25bp 4.5%. The 10y jumped to 5.06% on Dec 1.
 
 **What this did to the week 4 plan**
-- The "wait until after the Dec 15 unlock" rule **missed the rally**. Deferring the call spread cost about +34% of upside, which was exactly the risk listed under "what would prove this wrong".
+- The "wait until after the Dec 15 unlock" rule **missed the rally**. Deferring the call spread cost about +35% of upside, which was exactly the risk listed under "what would prove this wrong".
 - ANT is now at **1.33× the offer**, so the week 2 **bearish trigger** (≥ 1.3× offer) is met on price.
 
 ## 2. Exposure: where Anthropic's compute sits
